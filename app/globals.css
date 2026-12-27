@@ -31,7 +31,7 @@
 .news-visual{position:relative}
 .news-visual img{object-fit:cover}
 .map-video-wrap{width:100%;height:100%}
-.map-video-wrap video{width:100%;height:100%;object-fit:cover;opacity:.26}
+.map-video-wrap video{width:100%;height:100%;object-fit:cover;opacity:.36}
 @media(max-width:900px){.hero-group-shortcut{top:22px;right:24px}}
 @media(max-width:640px){.hero-group-shortcut{top:auto;right:18px;bottom:185px;min-height:39px;padding-inline:12px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.map-video-wrap{display:none}}

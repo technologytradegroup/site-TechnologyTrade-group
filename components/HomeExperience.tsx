@@ -303,8 +303,8 @@ export default function HomeExperience() {
             <div className="hero-map">
               <MapArtwork
                 variant="hero"
-                videoSrc={process.env.NEXT_PUBLIC_HOME_MAP_VIDEO || undefined}
-                posterSrc={process.env.NEXT_PUBLIC_HOME_MAP_POSTER || undefined}
+                videoSrc={process.env.NEXT_PUBLIC_HOME_MAP_VIDEO || "/media/home-map.mp4"}
+                posterSrc={process.env.NEXT_PUBLIC_HOME_MAP_POSTER || "/media/home-map-poster.webp"}
               />
             </div>
             <Link className="hero-group-shortcut" href="/presentation-du-groupe">

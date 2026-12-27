@@ -68,4 +68,4 @@ Les variantes SVG du logo utilisées dans l’interface sont les fichiers offici
 
 ## Média du Hero
 
-La carte SVG de la page d’accueil reste le fallback par défaut. Aucun média vidéo adapté n’étant fourni, la vidéo est désactivée tant qu’aucune ressource approuvée n’est configurée. Pour l’activer, placez une courte vidéo optimisée et muette ainsi que son poster WebP dans `public/`, puis renseignez `NEXT_PUBLIC_HOME_MAP_VIDEO` et `NEXT_PUBLIC_HOME_MAP_POSTER` dans l’environnement. La vidéo n’est montée que lorsque la carte est visible et que la préférence de mouvement réduit n’est pas activée.
+La carte SVG de la page d’accueil reste le fallback statique. Le clip fourni est servi depuis `public/media/home-map.mp4` avec son poster WebP optimisé (`public/media/home-map-poster.webp`). La vidéo s’affiche dans le masque SVG dès que la carte est visible; elle est muette, en boucle et désactivée avec `prefers-reduced-motion`. Pour remplacer les ressources, renseignez `NEXT_PUBLIC_HOME_MAP_VIDEO` et `NEXT_PUBLIC_HOME_MAP_POSTER`; les valeurs vides utilisent les fichiers fournis.

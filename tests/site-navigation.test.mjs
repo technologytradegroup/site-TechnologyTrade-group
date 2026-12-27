@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { clientRoutes, requestRoutes } from "../components/journey-routes.ts";
 import { pages } from "../lib/institutional-pages.ts";
@@ -66,4 +66,14 @@ test("the homepage group shortcut targets the existing group presentation page",
   const source = readFileSync("components/HomeExperience.tsx", "utf8");
   assert.match(source, /<Link className="hero-group-shortcut" href="\/presentation-du-groupe">/);
   assert.ok(routes.has("/presentation-du-groupe"));
+});
+
+test("the homepage uses the supplied map video while retaining the quote-request route", () => {
+  const source = readFileSync("components/HomeExperience.tsx", "utf8");
+  assert.doesNotMatch(source, /Nouveau : demandes de devis multi-fournisseurs/);
+  assert.match(source, /videoSrc=\{process\.env\.NEXT_PUBLIC_HOME_MAP_VIDEO \|\| "\/media\/home-map\.mp4"\}/);
+  assert.match(source, /posterSrc=\{process\.env\.NEXT_PUBLIC_HOME_MAP_POSTER \|\| "\/media\/home-map-poster\.webp"\}/);
+  assert.ok(existsSync("public/media/home-map.mp4"));
+  assert.ok(existsSync("public/media/home-map-poster.webp"));
+  assert.ok(routes.has("/marketplace/demande-de-devis"));
 });
