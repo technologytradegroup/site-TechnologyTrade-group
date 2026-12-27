@@ -289,7 +289,7 @@ export default function HomeExperience() {
   return (
     <>
       <Header onSearch={focusSearch} />
-      <main>
+      <main className="home-page">
         <section className="hero" id="accueil" aria-labelledby="hero-title">
           <div className="container hero-inner">
             <div className="hero-copy">
@@ -308,7 +308,7 @@ export default function HomeExperience() {
               />
             </div>
             <Link className="hero-group-shortcut" href="/presentation-du-groupe">
-              DÉCOUVRIR LE GROUPE <ArrowUpRight size={15} aria-hidden="true" />
+              <ArrowUpRight size={15} aria-hidden="true" /> DÉCOUVRIR LE GROUPE
             </Link>
             <SearchPanel ref={searchPanelRef} onSearchRef={searchRef} onResultsChange={handleSearchResults} />
           </div>
