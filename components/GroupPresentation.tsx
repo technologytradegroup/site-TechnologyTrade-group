@@ -3,7 +3,7 @@ import Link from "next/link";
 import {
   ArrowRight, BrainCircuit, ChevronDown, Cloud, Code2, Flag, FlaskConical,
   Globe2, GraduationCap, HeartHandshake, Landmark, Network, Scale, Search,
-  ShieldCheck, Store, type LucideIcon,
+  Play, ShieldCheck, Store, type LucideIcon,
 } from "lucide-react";
 
 const domains: {
@@ -110,7 +110,7 @@ function PageHeader() {
       </div>
       <div className="group-nav-wrap">
         <div className="group-container group-nav-inner">
-          <Link className="group-brand" href="/" aria-label="TechnologyTrade Group — accueil">
+          <Link className="group-brand" href="/#accueil" aria-label="TechnologyTrade Group — accueil">
             <Image src="/brand/Logo_horizontal_couleur.svg" alt="TechnologyTrade Group" width={1221} height={382} priority />
           </Link>
           <nav className="group-nav" aria-label="Navigation principale">
@@ -161,12 +161,12 @@ function GroupFooter() {
       <footer className="footer group-footer">
         <div className="container footer-main">
           <div className="footer-brand">
-            <Link className="brand" href="/" aria-label="TechnologyTrade Group — accueil">
+            <Link className="brand" href="/#accueil" aria-label="TechnologyTrade Group — accueil">
               <Image src="/brand/Logo_horizontal_blanc.svg" alt="TechnologyTrade Group" width={1221} height={382} />
             </Link>
             <p>Relier les technologies, faire avancer le commerce, bâtir l’avenir de l’Afrique.</p>
             <div className="social-links" aria-label="Réseaux sociaux">
-              <span aria-label="LinkedIn">in</span><span aria-label="Twitter">t</span><span aria-label="YouTube">▶</span><span aria-label="Facebook"><a href="https://www.facebook.com/share/1bMrqSQ2tc/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">f</a></span>
+              <span aria-label="LinkedIn">in</span><span aria-label="Twitter">t</span><span aria-label="YouTube"><Play size={14} /></span><span aria-label="Facebook"><a href="https://www.facebook.com/share/1bMrqSQ2tc/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">f</a></span>
             </div>
           </div>
           <div className="footer-col"><h3>Plateforme</h3><ul><li><Link href="/marketplace">Marketplace</Link></li><li><Link href="/demande/presentation-du-service">Exprimer un besoin</Link></li><li><Link href="/opportunites">Opportunités</Link></li><li><Link href="/fonctionnement-de-la-plateforme">Fonctionnement</Link></li><li><Link href="/tarifs">Tarifs</Link></li><li><Link href="/espace-client/connexion">Espace client</Link></li></ul></div>

@@ -1,5 +1,6 @@
 ﻿"use client";
 
+import "../app/institutional.css";
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState, type FormEvent } from "react";
@@ -10,7 +11,7 @@ import {
   Check, ChevronDown, CircleCheck, Cloud, Code2, Eye, FileText, FlaskConical, Globe2, GraduationCap,
   Handshake, HeartHandshake, Info, Landmark, Leaf, LockKeyhole, Mail, MapPin, Menu,
   MessageCircle, Network, Phone, Rocket, Scale, Search, Send, ShieldCheck, Sparkles,
-  Store, Wallet, X, type LucideIcon,
+  Play, Store, Wallet, X, type LucideIcon,
 } from "lucide-react";
 
 type IconType = LucideIcon;
@@ -32,7 +33,7 @@ export function InstitutionalHeader({ current }: { current: PageId }) {
       <div><Link href="/faq">Aide</Link><Link href="/espace-fournisseur/inscription-professionnelle">Devenir fournisseur</Link><span>FR <ChevronDown size={10} /></span><span>EUR € <ChevronDown size={10} /></span></div>
     </div></div>
     <div className="institutional-nav-wrap"><div className="institutional-container institutional-nav-row">
-      <Link className="institutional-brand" href="/" aria-label="TechnologyTrade Group — accueil"><Image src="/brand/Logo_horizontal_couleur.svg" alt="TechnologyTrade Group" width={1221} height={382} priority /></Link>
+      <Link className="institutional-brand" href="/#accueil" aria-label="TechnologyTrade Group — accueil"><Image src="/brand/Logo_horizontal_couleur.svg" alt="TechnologyTrade Group" width={1221} height={382} priority /></Link>
       <nav className={`institutional-nav${menuOpen ? " is-open" : ""}`} aria-label="Navigation principale">
         {nav.map(([label, href, chevron]) => {
           const className = (current === "ecosysteme" && label === "Écosystème") || (["fonctionnement", "solutions", "tarifs"].includes(current) && label === "Marketplace") || (["vision", "gouvernance", "carrieres"].includes(current) && label === "À propos") ? "is-active" : undefined;
@@ -48,7 +49,7 @@ export function InstitutionalHeader({ current }: { current: PageId }) {
 export function InstitutionalFooter() {
   return <footer className="institutional-footer">
     <div className="institutional-container institutional-footer-main">
-      <div className="institutional-footer-brand"><Link href="/" aria-label="TechnologyTrade Group — accueil"><Image src="/brand/Logo_horizontal_blanc.svg" alt="TechnologyTrade Group" width={1221} height={382} /></Link><p>Relier les technologies, faire avancer le commerce, bâtir l’avenir de l’Afrique.</p><div className="institutional-social" aria-label="Réseaux sociaux non disponibles"><span>in</span><span>𝕏</span><span>▶</span><span>f</span></div></div>
+      <div className="institutional-footer-brand"><Link href="/#accueil" aria-label="TechnologyTrade Group — accueil"><Image src="/brand/Logo_horizontal_blanc.svg" alt="TechnologyTrade Group" width={1221} height={382} /></Link><p>Relier les technologies, faire avancer le commerce, bâtir l’avenir de l’Afrique.</p><div className="institutional-social" aria-label="Réseaux sociaux non disponibles"><span>in</span><span>𝕏</span><span><Play size={14}/></span><span>f</span></div></div>
       <FooterColumn title="Plateforme" links={[["Marketplace", "/marketplace"], ["Exprimer un besoin", "/demande/presentation-du-service"], ["Opportunités", "/opportunites"], ["Fonctionnement", "/fonctionnement-de-la-plateforme"], ["Tarifs", "/tarifs"]]} />
       <FooterColumn title="Écosystème" links={[["Fournisseurs", "/marketplace/fournisseurs/atlas-software-studio"], ["Partenaires", "/partenariats"], ["Startups", "/opportunites"], ["Institutions", "/opportunites"], ["ONG et programmes", "/opportunites"]]} />
       <FooterColumn title="Ressources" links={[["Actualités", "/ressources"], ["Études et rapports", "/ressources"], ["Études de cas", "/ressources"], ["Guides pratiques", "/ressources"], ["Événements", "/ressources"]]} />

@@ -65,3 +65,7 @@ Déployez la branche `main`. Vercel prend en charge les routes Next.js du projet
 Montserrat est servie depuis `public/fonts`, sans requête à Google Fonts. Copyright 2024 The Montserrat.Git Project Authors (https://github.com/JulietaUla/Montserrat.git), sous licence SIL Open Font License 1.1. L’avis complet est conservé dans `public/fonts/OFL.txt`.
 
 Les variantes SVG du logo utilisées dans l’interface sont les fichiers officiels fournis, copiés sans modification dans `public/brand`.
+
+## Média du Hero
+
+La carte SVG de la page d’accueil reste le fallback par défaut. Aucun média vidéo adapté n’étant fourni, la vidéo est désactivée tant qu’aucune ressource approuvée n’est configurée. Pour l’activer, placez une courte vidéo optimisée et muette ainsi que son poster WebP dans `public/`, puis renseignez `NEXT_PUBLIC_HOME_MAP_VIDEO` et `NEXT_PUBLIC_HOME_MAP_POSTER` dans l’environnement. La vidéo n’est montée que lorsque la carte est visible et que la préférence de mouvement réduit n’est pas activée.

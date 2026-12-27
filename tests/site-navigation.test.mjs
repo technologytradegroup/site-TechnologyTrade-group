@@ -27,6 +27,13 @@ const sharedShells = [
   "components/InstitutionalPages.tsx",
   "components/MarketplacePages.tsx",
 ];
+const logoShells = [
+  "components/HomeExperience.tsx",
+  "components/GroupPresentation.tsx",
+  "components/InstitutionalPages.tsx",
+  "components/RequestClientJourneys.tsx",
+  "components/AdminAndStatePages.tsx",
+];
 
 test("static internal links in the shared site shells resolve to published routes", () => {
   for (const sourcePath of sharedShells) {
@@ -42,4 +49,21 @@ test("institutional navigation links lead to the implemented destinations", () =
   for (const path of ["/marketplace", "/opportunites", "/ressources", "/presentation-du-groupe", "/demande/presentation-du-service", "/espace-client/connexion", "/espace-fournisseur/inscription-professionnelle"]) {
     assert.ok(routes.has(path), `Missing destination ${path}`);
   }
+});
+
+test("official group logos link to the homepage hero", () => {
+  for (const sourcePath of logoShells) {
+    const source = readFileSync(sourcePath, "utf8");
+    const logoLinks = [...source.matchAll(/<(?:a|Link)\b[^>]*aria-label="TechnologyTrade Group — accueil"[^>]*>/g)];
+    assert.ok(logoLinks.length > 0, `${sourcePath} has no identified group logo link`);
+    for (const [tag] of logoLinks) {
+      assert.match(tag, /\bhref=["']\/#accueil["']/, `${sourcePath} logo does not target the homepage hero`);
+    }
+  }
+});
+
+test("the homepage group shortcut targets the existing group presentation page", () => {
+  const source = readFileSync("components/HomeExperience.tsx", "utf8");
+  assert.match(source, /<Link className="hero-group-shortcut" href="\/presentation-du-groupe">/);
+  assert.ok(routes.has("/presentation-du-groupe"));
 });

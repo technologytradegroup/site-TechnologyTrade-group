@@ -6,7 +6,7 @@ import { forwardRef, useCallback, useImperativeHandle, useRef, useState, type Ke
 import {
   ArrowRight, ArrowUpRight, BrainCircuit, Building2, CheckCircle2, ChevronDown, Cloud,
   Coins, FileCheck2, FileText, GraduationCap, Heart, HeartHandshake, Lightbulb, MapPin,
-  Menu, MessageCircle, Network, Search, ShieldCheck, Sparkles, Store, X, type LucideIcon,
+  Menu, MessageCircle, Network, Search, ShieldCheck, Store, X, type LucideIcon,
 } from "lucide-react";
 import { MapArtwork } from "./MapArtwork";
 import {
@@ -66,9 +66,9 @@ function Header({ onSearch }: { onSearch: () => void }) {
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <a className="brand" href="#accueil" aria-label="TechnologyTrade Group — accueil" onClick={closeMenu}>
+        <Link className="brand" href="/#accueil" aria-label="TechnologyTrade Group — accueil" onClick={closeMenu}>
           <Image src="/brand/Logo_horizontal_blanc.svg" alt="TechnologyTrade Group" width={1221} height={382} priority />
-        </a>
+        </Link>
         <nav id="primary-navigation" className={`site-nav${menuOpen ? " is-open" : ""}` } aria-label="Navigation principale">
           {links.map(([label, href]) => <Link key={label} href={href} onClick={closeMenu}>{label}</Link>)}
         </nav>
@@ -222,24 +222,22 @@ function OfferArtwork({ variant }: { variant: string }) {
   );
 }
 
-function NewsArtwork({ variant }: { variant: string }) {
+function StudyArtwork() {
   return (
     <svg viewBox="0 0 420 175" aria-hidden="true" focusable="false">
-      <defs><pattern id={`news-grid-${variant}`} width="20" height="20" patternUnits="userSpaceOnUse"><circle className="art-grid" cx="3" cy="3" r="1.25" /></pattern></defs>
-      <rect width="420" height="175" fill={`url(#news-grid-${variant})`} />
-      {variant === "cloud" && <>
-        <path className="art-route" d="M104 130 190 71 278 118 353 45" />
-        {[[104, 130], [190, 71], [278, 118], [353, 45]].map(([cx, cy], index) => <circle className="art-node" key={index} cx={cx} cy={cy} r="6" />)}
-      </>}
-      {variant === "study" && <>
-        <rect className="art-panel" x="72" y="34" width="120" height="91" rx="5" /><rect className="art-line" x="87" y="48" width="62" height="8" rx="3" />
-        <rect className="art-panel" x="217" y="61" width="130" height="79" rx="5" /><rect className="art-line" x="234" y="76" width="45" height="7" rx="3" />
-        <rect x="87" y="69" width="85" height="7" rx="3" fill="#52688b" /><rect x="87" y="85" width="66" height="7" rx="3" fill="#52688b" /><rect x="234" y="95" width="91" height="7" rx="3" fill="#52688b" />
-      </>}
-      {variant === "ports" && <>
-        <path className="art-route" d="M96 139 162 72 236 116 314 54 366 103" />
-        {[[96, 139], [162, 72], [236, 116], [314, 54], [366, 103]].map(([cx, cy], index) => <circle className="art-node" key={index} cx={cx} cy={cy} r="6" />)}
-      </>}
+      <defs>
+        <pattern id="news-grid-study" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle className="art-grid" cx="3" cy="3" r="1.25" />
+        </pattern>
+      </defs>
+      <rect width="420" height="175" fill="url(#news-grid-study)" />
+      <rect className="art-panel" x="72" y="34" width="120" height="91" rx="5" />
+      <rect className="art-line" x="87" y="48" width="62" height="8" rx="3" />
+      <rect className="art-panel" x="217" y="61" width="130" height="79" rx="5" />
+      <rect className="art-line" x="234" y="76" width="45" height="7" rx="3" />
+      <rect x="87" y="69" width="85" height="7" rx="3" fill="#52688b" />
+      <rect x="87" y="85" width="66" height="7" rx="3" fill="#52688b" />
+      <rect x="234" y="95" width="91" height="7" rx="3" fill="#52688b" />
     </svg>
   );
 }
@@ -295,7 +293,6 @@ export default function HomeExperience() {
         <section className="hero" id="accueil" aria-labelledby="hero-title">
           <div className="container hero-inner">
             <div className="hero-copy">
-              <p className="hero-badge">Nouveau : demandes de devis multi-fournisseurs</p>
               <h1 id="hero-title">Le marché numérique africain, ouvert sur le monde.</h1>
               <p>Entreprises, institutions et fournisseurs de solutions technologiques se retrouvent sur une seule plateforme : découvrir, comparer, demander un devis, contractualiser.</p>
               <div className="hero-actions">
@@ -303,7 +300,16 @@ export default function HomeExperience() {
                 <Link className="button button--on-dark" href="/marketplace"><Search size={15} /> Explorer la marketplace</Link>
               </div>
             </div>
-            <div className="hero-map"><MapArtwork variant="hero" /></div>
+            <div className="hero-map">
+              <MapArtwork
+                variant="hero"
+                videoSrc={process.env.NEXT_PUBLIC_HOME_MAP_VIDEO || undefined}
+                posterSrc={process.env.NEXT_PUBLIC_HOME_MAP_POSTER || undefined}
+              />
+            </div>
+            <Link className="hero-group-shortcut" href="/presentation-du-groupe">
+              DÉCOUVRIR LE GROUPE <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
             <SearchPanel ref={searchPanelRef} onSearchRef={searchRef} onResultsChange={handleSearchResults} />
           </div>
         </section>
@@ -433,19 +439,19 @@ export default function HomeExperience() {
             </div>
             <div className="news-grid">
               <article className="news-card">
-                <div className="news-art-wrap"><div className="news-visual news-visual--cloud"><NewsArtwork variant="cloud" /></div><span className="news-badge">Marché</span></div>
+                <div className="news-art-wrap"><div className="news-visual"><Image src="/news/cloud-sovereignty.webp" alt="Réseau de données et infrastructure cloud" fill sizes="(max-width: 640px) 100vw, (max-width: 900px) 45vw, 33vw" loading="lazy" /></div><span className="news-badge">Marché</span></div>
                 <h3><Link href="/ressources/actualites/cloud-souverain">Cloud souverain : les administrations africaines accélèrent</Link></h3>
                 <p>Quatre pays lancent des appels d’offres pour héberger leurs données publiques sur le continent.</p>
                 <span className="news-meta">24 oct. 2026 · 6 min de lecture</span>
               </article>
               <article className="news-card">
-                <div className="news-art-wrap"><div className="news-visual news-visual--study"><NewsArtwork variant="study" /></div><span className="news-badge">Étude</span></div>
+                <div className="news-art-wrap"><div className="news-visual news-visual--study"><StudyArtwork /></div><span className="news-badge">Étude</span></div>
                 <h3><Link href="/ressources/etudes-rapports">Baromètre 2026 de la transformation numérique des PME</Link></h3>
                 <p>Ce que les dirigeants des 12 pays achètent, retardent ou abandonnent.</p>
                 <span className="news-meta">09 oct. 2026 · 12 min de lecture</span>
               </article>
               <article className="news-card">
-                <div className="news-art-wrap"><div className="news-visual news-visual--ports"><NewsArtwork variant="ports" /></div><span className="news-badge">Cas client</span></div>
+                <div className="news-art-wrap"><div className="news-visual"><Image src="/news/port-infrastructure.webp" alt="Travaux d’infrastructure portuaire" fill sizes="(max-width: 640px) 100vw, (max-width: 900px) 45vw, 33vw" loading="lazy" /></div><span className="news-badge">Cas client</span></div>
                 <h3><Link href="/ressources/etudes-de-cas">Un port lacustre dématérialise la gestion de ses escales</Link></h3>
                 <p>Comment l’Office National des Ports du Lac a réduit de moitié ses délais de facturation.</p>
                 <span className="news-meta">02 oct. 2026 · 8 min de lecture</span>
@@ -456,7 +462,7 @@ export default function HomeExperience() {
 
         <section className="final-cta" id="contact" aria-labelledby="final-title">
           <div className="container final-cta-inner">
-            <div><h2 id="final-title">Prêt à présenter votre besoin ?</h2><p>Sept étapes, environ quinze minutes. Vous pouvez enregistrer votre brouillon et le reprendre à tout moment.</p></div>
+            <div><h2 id="final-title">Prêt à présenter votre besoin ?</h2><p>Sept étapes, environ quinze minutes. Ce parcours de démonstration n’envoie ni ne sauvegarde vos données.</p></div>
             <div className="final-cta-actions">
               <Link className="button button--primary" href="/demande/presentation-du-service"><FileText size={14} /> Exprimer un besoin</Link>
               <Link className="button button--on-dark" href="/contact"><MessageCircle size={14} /> Parler à un conseiller</Link>
@@ -468,7 +474,7 @@ export default function HomeExperience() {
       <footer className="footer">
         <div className="container footer-main">
           <div className="footer-brand">
-            <a className="brand" href="#accueil" aria-label="TechnologyTrade Group — accueil"><Image src="/brand/Logo_horizontal_blanc.svg" alt="TechnologyTrade Group" width={1221} height={382} /></a>
+            <Link className="brand" href="/#accueil" aria-label="TechnologyTrade Group — accueil"><Image src="/brand/Logo_horizontal_blanc.svg" alt="TechnologyTrade Group" width={1221} height={382} /></Link>
             <p>Relier les technologies, faire avancer le commerce, bâtir l’avenir de l’Afrique.</p>
           </div>
           <div className="footer-col"><h3>Plateforme</h3><ul><li><Link href="/marketplace">Marketplace</Link></li><li><Link href="/demande/presentation-du-service">Exprimer un besoin</Link></li><li><Link href="/opportunites">Opportunités</Link></li><li><Link href="/fonctionnement-de-la-plateforme">Fonctionnement</Link></li><li><Link href="/tarifs">Tarifs</Link></li><li><Link href="/espace-client/connexion">Espace client</Link></li></ul></div>

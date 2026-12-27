@@ -1,19 +1,52 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 type MapArtworkProps = {
   variant: "hero" | "ecosystem";
+  videoSrc?: string;
+  posterSrc?: string;
 };
 
 const hubs = [
   [90, 125], [155, 146], [205, 173], [246, 142], [272, 190], [302, 128], [330, 168], [355, 205], [375, 248], [260, 230], [224, 270],
 ] as const;
 
-export function MapArtwork({ variant }: MapArtworkProps) {
+export function MapArtwork({ variant, videoSrc, posterSrc }: MapArtworkProps) {
   const isHero = variant === "hero";
   const css: CSSProperties = { opacity: isHero ? 1 : 0.92 };
+  const svgRef = useRef<SVGSVGElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const [motionAllowed, setMotionAllowed] = useState(
+    () => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+
+  useEffect(() => {
+    if (!isHero || !videoSrc) return;
+    const element = svgRef.current;
+    if (!element) return;
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { rootMargin: "100px" },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [isHero, videoSrc]);
+
+  useEffect(() => {
+    if (!isHero || !videoSrc) return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setMotionAllowed(!preference.matches);
+    preference.addEventListener("change", updatePreference);
+    return () => preference.removeEventListener("change", updatePreference);
+  }, [isHero, videoSrc]);
+
+  const showVideo = isHero && Boolean(videoSrc) && isVisible && motionAllowed;
 
   return (
     <svg
+      ref={svgRef}
       aria-hidden="true"
       className={`map-art map-art--${variant}`}
       viewBox="0 0 500 340"
@@ -39,6 +72,15 @@ export function MapArtwork({ variant }: MapArtworkProps) {
         fill={`url(#map-glow-${variant})`}
         className="map-land"
       />
+      {showVideo && (
+        <foreignObject x="0" y="0" width="500" height="340" clipPath={`url(#africa-${variant})`}>
+          <div className="map-video-wrap">
+            <video autoPlay muted loop playsInline preload="none" poster={posterSrc} tabIndex={-1}>
+              <source src={videoSrc} />
+            </video>
+          </div>
+        </foreignObject>
+      )}
       <rect x="0" y="0" width="500" height="340" fill={`url(#map-dots-${variant})`} clipPath={`url(#africa-${variant})`} />
       <g className="map-routes">
         <path d="M90 125 Q142 106 205 173 T302 128 T375 248" />

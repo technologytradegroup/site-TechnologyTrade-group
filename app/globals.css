@@ -26,3 +26,12 @@
 .opportunity-next{text-decoration:none}
 .opportunity-info h3 a,.news-card h3 a{color:inherit;text-decoration:none}
 .opportunity-info h3 a:hover,.news-card h3 a:hover{color:var(--emerald-700)}
+.hero-group-shortcut{position:absolute;z-index:2;top:24px;right:clamp(24px,7vw,96px);display:inline-flex;align-items:center;gap:9px;min-height:42px;padding:0 15px;border:1px solid rgba(255,255,255,.24);border-radius:6px;color:#f5f7fb;background:rgba(255,255,255,.07);backdrop-filter:blur(8px);font-size:10px;font-weight:700;letter-spacing:.08em;text-decoration:none;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.hero-group-shortcut:hover{border-color:rgba(255,255,255,.42);background:rgba(255,255,255,.13);transform:translateY(-1px)}
+.news-visual{position:relative}
+.news-visual img{object-fit:cover}
+.map-video-wrap{width:100%;height:100%}
+.map-video-wrap video{width:100%;height:100%;object-fit:cover;opacity:.26}
+@media(max-width:900px){.hero-group-shortcut{top:22px;right:24px}}
+@media(max-width:640px){.hero-group-shortcut{top:auto;right:18px;bottom:185px;min-height:39px;padding-inline:12px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.map-video-wrap{display:none}}

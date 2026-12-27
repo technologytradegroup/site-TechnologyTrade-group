@@ -1,7 +1,5 @@
 ﻿import type { Metadata } from "next";
 import "./globals.css";
-import "./institutional.css";
-import "./marketplace.css";
 
 export const metadata: Metadata = {
   title: "TechnologyTrade Group — Le marché numérique africain",
