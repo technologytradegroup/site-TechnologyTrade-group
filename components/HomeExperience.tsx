@@ -191,37 +191,6 @@ const SearchPanel = forwardRef<SearchPanelHandle, { onSearchRef: RefObject<HTMLI
     </div>
   );});
 
-function OfferArtwork({ variant }: { variant: string }) {
-  return (
-    <svg viewBox="0 0 320 180" aria-hidden="true" focusable="false">
-      {variant === "dashboard" && <>
-        <rect className="art-window" x="26" y="27" width="268" height="126" rx="6" />
-        <rect className="art-head" x="26" y="27" width="268" height="23" rx="6" />
-        <circle cx="39" cy="38" r="3" fill="#3f6bbd" /><rect x="50" y="35" width="53" height="6" rx="3" fill="#aebbd0" />
-        {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((item) => <rect key={item} className={`art-bar${item === 7 ? " art-bar--highlight" : ""}`} x={44 + item * 26} y={137 - [32, 54, 45, 67, 55, 44, 60, 78, 51][item]} width="17" height={[32, 54, 45, 67, 55, 44, 60, 78, 51][item]} rx="2" />)}
-        <path d="M40 145H280" stroke="#dce1e9" />
-      </>}
-      {variant === "cloud" && <>
-        <defs><pattern id="cloud-grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle className="art-grid" cx="3" cy="3" r="1.4" /></pattern></defs>
-        <rect width="320" height="180" fill="url(#cloud-grid)" />
-        <path className="art-route" d="M48 104 116 75 181 110 248 58 280 93" />
-        {[[48, 104], [116, 75], [181, 110], [248, 58], [280, 93]].map(([cx, cy], index) => <circle key={index} className="art-node" cx={cx} cy={cy} r="5" />)}
-        <rect x="134" y="127" width="50" height="21" rx="4" fill="#1d355e" stroke="#304c76" />
-      </>}
-      {variant === "security" && <>
-        {[30, 56, 82, 108, 134].map((radius, index) => <circle key={radius} className={`art-circle${index % 2 === 0 ? "" : " art-circle--muted"}`} cx="210" cy="148" r={radius} />)}
-        <path d="M0 160H320" stroke="#20385f" />
-      </>}
-      {variant === "assistant" && <>
-        <defs><pattern id="assistant-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle className="art-grid" cx="3" cy="3" r="1.4" /></pattern></defs>
-        <rect width="320" height="180" fill="url(#assistant-grid)" />
-        <rect className="art-panel" x="42" y="44" width="97" height="48" rx="6" /><rect className="art-line" x="55" y="58" width="33" height="4" rx="2" /><rect x="55" y="70" width="65" height="5" rx="2" fill="#516889" />
-        <rect className="art-panel" x="153" y="69" width="116" height="56" rx="6" /><rect className="art-line" x="167" y="84" width="43" height="4" rx="2" /><rect x="167" y="97" width="80" height="5" rx="2" fill="#516889" /><rect x="167" y="108" width="57" height="5" rx="2" fill="#516889" />
-      </>}
-    </svg>
-  );
-}
-
 function StudyArtwork() {
   return (
     <svg viewBox="0 0 420 175" aria-hidden="true" focusable="false">
@@ -247,6 +216,12 @@ function OfferCards({ results }: { results: CatalogItem[] | null }) {
   const [favorites, setFavorites] = useState<string[]>([]);
   const [compared, setCompared] = useState<string[]>([]);
   const setToggle = (values: string[], id: string) => values.includes(id) ? values.filter((value) => value !== id) : [...values, id];
+  const offerImages: Record<string, { src: string; alt: string }> = {
+    dashboard: { src: "/offers/logiciel-portuaire.webp", alt: "Interface de gestion portuaire sur plusieurs écrans" },
+    cloud: { src: "/offers/cloud-souverain.webp", alt: "Infrastructure cloud souverain avec serveurs et carte Afrique-Europe" },
+    security: { src: "/offers/audit-cybersecurite.webp", alt: "Centre de sécurité affichant des audits, tests d’intrusion et conformité" },
+    assistant: { src: "/offers/assistant-multilingue.webp", alt: "Assistant documentaire multilingue sur ordinateur et écran" },
+  };
 
   return (
     <>
@@ -255,7 +230,9 @@ function OfferCards({ results }: { results: CatalogItem[] | null }) {
           const favorite = favorites.includes(offer.title);
           return (
             <article className="offer-card" key={offer.title}>
-              <div className={`offer-art offer-art--${offer.art}`}><OfferArtwork variant={offer.art} /></div>
+              <div className={`offer-art offer-art--${offer.art}`}>
+                <Image src={offerImages[offer.art].src} alt={offerImages[offer.art].alt} fill sizes="(max-width: 640px) 36vw, (max-width: 900px) 45vw, 25vw" loading="lazy" onError={(event) => { event.currentTarget.style.display = "none"; }} />
+              </div>
               <button className="offer-favorite" type="button" aria-label={`${favorite ? "Retirer des favoris" : "Ajouter aux favoris"} : ${offer.title}`} aria-pressed={favorite} onClick={() => setFavorites((current) => setToggle(current, offer.title))}><Heart size={16} fill={favorite ? "currentColor" : "none"} /></button>
               <div className="offer-body">
                 <div className="offer-meta"><span className="offer-category"><span className="category-dot" />{offer.category}</span><span>{offer.domain}</span></div>
