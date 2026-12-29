@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { forwardRef, useCallback, useImperativeHandle, useRef, useState, type KeyboardEvent, type FormEvent, type RefObject } from "react";
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState, type KeyboardEvent, type FormEvent, type RefObject } from "react";
 import {
-  ArrowRight, ArrowUpRight, BrainCircuit, Building2, CheckCircle2, ChevronDown, Cloud,
+  ArrowRight, ArrowUpRight, BrainCircuit, CheckCircle2, ChevronDown, Cloud,
   Coins, FileCheck2, FileText, GraduationCap, Heart, HeartHandshake, Lightbulb, MapPin,
   Menu, MessageCircle, Network, Search, ShieldCheck, Store, X, type LucideIcon,
 } from "lucide-react";
@@ -276,6 +276,7 @@ function OfferCards({ results }: { results: CatalogItem[] | null }) {
 }
 export default function HomeExperience() {
   const searchRef = useRef<HTMLInputElement>(null);
+  const waysRef = useRef<HTMLElement>(null);
   const [offerResults, setOfferResults] = useState<CatalogItem[] | null>(null);
   const handleSearchResults = useCallback((results: CatalogItem[] | null, tab: SearchTab) => {
     setOfferResults(tab === "Solutions" ? results : null);
@@ -285,6 +286,22 @@ export default function HomeExperience() {
     document.getElementById("recherche")?.scrollIntoView({ behavior: "smooth", block: "center" });
     window.setTimeout(() => searchRef.current?.focus(), 180);
   };
+  useEffect(() => {
+    const section = waysRef.current;
+    if (!section || !("IntersectionObserver" in window)) return;
+    section.classList.add("ways-reveal-ready");
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        section.classList.add("is-visible");
+        observer.disconnect();
+      }
+    }, { threshold: 0.14 });
+    observer.observe(section);
+    return () => {
+      observer.disconnect();
+      section.classList.remove("ways-reveal-ready", "is-visible");
+    };
+  }, []);
 
   return (
     <>
@@ -314,29 +331,44 @@ export default function HomeExperience() {
           </div>
         </section>
 
-        <section className="section three-ways" aria-labelledby="ways-title">
+        <section ref={waysRef} className="section three-ways" aria-labelledby="ways-title">
           <div className="container">
             <div className="section-heading">
               <div><h2 id="ways-title">Une plateforme, trois manières de l’utiliser</h2><p>Que vous achetiez, vendiez ou cherchiez des partenaires, le parcours est pensé pour vous.</p></div>
             </div>
             <div className="ways-grid">
               <article className="way-card">
-                <span className="way-icon"><Search size={18} /></span>
-                <h3>Je cherche une solution</h3>
-                <p>Parcourez le catalogue, comparez les offres et demandez un devis ou une démonstration en quelques clics.</p>
-                <Link className="text-link" href="/marketplace">Explorer le catalogue <ArrowRight size={13} /></Link>
+                <div className="way-media way-media--search">
+                  <Image src="/ways/chercher-une-solution.webp" alt="Loupe sur des documents pour rechercher une solution" fill sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 900px) 50vw, 33vw" loading="lazy" onError={(event) => { event.currentTarget.style.display = "none"; }} />
+                </div>
+                <div className="way-body">
+                  <span className="way-kicker">Découvrir</span>
+                  <h3>Je cherche une solution</h3>
+                  <p>Parcourez le catalogue, comparez les offres et demandez un devis ou une démonstration en quelques clics.</p>
+                  <Link className="text-link" href="/marketplace">Explorer le catalogue <ArrowRight size={13} /></Link>
+                </div>
               </article>
               <article className="way-card">
-                <span className="way-icon"><FileText size={18} /></span>
-                <h3>J’ai un besoin à présenter</h3>
-                <p>Décrivez votre projet en quelques lignes. Les fournisseurs qualifiés vous répondent avec des devis comparables.</p>
-                <Link className="text-link" href="/demande/presentation-du-service">Exprimer mon besoin <ArrowRight size={13} /></Link>
+                <div className="way-media way-media--need">
+                  <Image src="/ways/presenter-un-besoin.webp" alt="Mains signant un contrat pour présenter un besoin" fill sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 900px) 50vw, 33vw" loading="lazy" onError={(event) => { event.currentTarget.style.display = "none"; }} />
+                </div>
+                <div className="way-body">
+                  <span className="way-kicker">Décrire</span>
+                  <h3>J’ai un besoin à présenter</h3>
+                  <p>Décrivez votre projet en quelques lignes. Les fournisseurs qualifiés vous répondent avec des devis comparables.</p>
+                  <Link className="text-link" href="/demande/presentation-du-service">Exprimer mon besoin <ArrowRight size={13} /></Link>
+                </div>
               </article>
               <article className="way-card">
-                <span className="way-icon"><Building2 size={18} /></span>
-                <h3>Je propose mes solutions</h3>
-                <p>Créez la vitrine de votre entreprise, publiez vos offres et recevez des demandes qualifiées.</p>
-                <Link className="text-link" href="/espace-fournisseur/inscription-professionnelle">Devenir fournisseur <ArrowRight size={13} /></Link>
+                <div className="way-media way-media--offer">
+                  <Image src="/ways/proposer-des-solutions.webp" alt="Équipe travaillant ensemble sur une solution numérique" fill sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 900px) 50vw, 33vw" loading="lazy" onError={(event) => { event.currentTarget.style.display = "none"; }} />
+                </div>
+                <div className="way-body">
+                  <span className="way-kicker">Contribuer</span>
+                  <h3>Je propose mes solutions</h3>
+                  <p>Créez la vitrine de votre entreprise, publiez vos offres et recevez des demandes qualifiées.</p>
+                  <Link className="text-link" href="/espace-fournisseur/inscription-professionnelle">Devenir fournisseur <ArrowRight size={13} /></Link>
+                </div>
               </article>
             </div>
           </div>
