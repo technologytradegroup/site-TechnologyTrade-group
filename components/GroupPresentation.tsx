@@ -6,6 +6,7 @@ import {
   ShieldCheck, Store, type LucideIcon,
 } from "lucide-react";
 import { SocialLinks } from "./SocialLinks";
+import { LanguageSelector } from "./LanguageSelector";
 
 const domains: {
   brand: string;
@@ -104,7 +105,7 @@ function PageHeader() {
           <div className="group-utility-actions">
             <Link href="/faq">Aide</Link>
             <Link href="/espace-fournisseur/inscription-professionnelle">Devenir fournisseur</Link>
-            <span className="group-select-label" aria-disabled="true">FR <ChevronDown size={11} aria-hidden="true" /></span>
+            <LanguageSelector compact />
             <span className="group-select-label" aria-disabled="true">EUR € <ChevronDown size={11} aria-hidden="true" /></span>
           </div>
         </div>

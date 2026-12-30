@@ -1,14 +1,22 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getSupabasePublicConfig, isSupabaseConfigured } from "./lib/supabase/config";
+import { isLocale, stripLocaleFromPath } from "./lib/i18n";
 
 export async function proxy(request: NextRequest) {
+  const segment = request.nextUrl.pathname.split("/")[1];
+  const locale = isLocale(segment) ? segment : null;
+  const rewrittenPath = locale ? stripLocaleFromPath(request.nextUrl.pathname) : request.nextUrl.pathname;
+  const rewriteUrl = new URL(rewrittenPath + request.nextUrl.search, request.url);
+
   if (!isSupabaseConfigured()) {
-    return NextResponse.next({ request });
+    const response = locale ? NextResponse.rewrite(rewriteUrl, { request }) : NextResponse.next({ request });
+    if (locale) response.cookies.set("ttg-locale", locale, { path: "/", maxAge: 31536000, sameSite: "lax" });
+    return response;
   }
 
   const config = getSupabasePublicConfig();
-  let response = NextResponse.next({ request });
+  let response = locale ? NextResponse.rewrite(rewriteUrl, { request }) : NextResponse.next({ request });
   const supabase = createServerClient(config.url, config.publishableKey, {
     cookies: {
       getAll() {
@@ -19,7 +27,7 @@ export async function proxy(request: NextRequest) {
           request.cookies.set(name, value);
         }
 
-        response = NextResponse.next({ request });
+        response = locale ? NextResponse.rewrite(rewriteUrl, { request }) : NextResponse.next({ request });
         for (const { name, value, options } of cookiesToSet) {
           response.cookies.set(name, value, options);
         }
@@ -28,6 +36,7 @@ export async function proxy(request: NextRequest) {
   });
 
   await supabase.auth.getClaims();
+  if (locale) response.cookies.set("ttg-locale", locale, { path: "/", maxAge: 31536000, sameSite: "lax" });
   return response;
 }
 

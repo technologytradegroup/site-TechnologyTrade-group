@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useMemo, useState, type FormEvent } from "react";
 import { MapArtwork } from "./MapArtwork";
 import { SocialLinks } from "./SocialLinks";
+import { LanguageSelector } from "./LanguageSelector";
 import { pages, type PageId } from "../lib/institutional-pages";
 import {
   ArrowRight, BadgeCheck, BriefcaseBusiness, Building2, CalendarDays, ChartNoAxesColumn,
@@ -31,7 +32,7 @@ export function InstitutionalHeader({ current }: { current: PageId }) {
   return <header className="institutional-header">
     <div className="institutional-utility"><div className="institutional-container utility-inner">
       <span><Globe2 size={12} aria-hidden="true" /> Plateforme numérique Afrique et international</span>
-      <div><Link href="/faq">Aide</Link><Link href="/espace-fournisseur/inscription-professionnelle">Devenir fournisseur</Link><span>FR <ChevronDown size={10} /></span><span>EUR € <ChevronDown size={10} /></span></div>
+      <div><Link href="/faq">Aide</Link><Link href="/espace-fournisseur/inscription-professionnelle">Devenir fournisseur</Link><LanguageSelector compact /><span>EUR € <ChevronDown size={10} /></span></div>
     </div></div>
     <div className="institutional-nav-wrap"><div className="institutional-container institutional-nav-row">
       <Link className="institutional-brand" href="/#accueil" aria-label="TechnologyTrade Group — accueil"><Image src="/brand/Logo_horizontal_couleur.svg" alt="TechnologyTrade Group" width={1221} height={382} priority /></Link>

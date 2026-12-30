@@ -9,6 +9,8 @@ import {
   Menu, MessageCircle, Network, Search, ShieldCheck, Store, X, type LucideIcon,
 } from "lucide-react";
 import { MapArtwork } from "./MapArtwork";
+import { LanguageSelector } from "./LanguageSelector";
+import { useI18n } from "./I18nProvider";
 import { SocialLinks } from "./SocialLinks";
 import {
   catalog, categories, countries, filterCatalog, filterOfferCards, searchTabs,
@@ -57,11 +59,12 @@ const steps = [
 ];
 
 function Header({ onSearch }: { onSearch: () => void }) {
+  const { t } = useI18n();
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
   const links = [
-    ["Marketplace", "/marketplace"], ["Opportunités", "/opportunites"], ["Écosystème", "/ecosysteme"],
-    ["Ressources", "/ressources"], ["À propos", "/presentation-du-groupe"],
+    [t("nav.marketplace"), "/marketplace"], [t("nav.opportunities"), "/opportunites"], [t("nav.ecosystem"), "/ecosysteme"],
+    [t("nav.resources"), "/ressources"], [t("nav.about"), "/presentation-du-groupe"],
   ];
 
   return (
@@ -74,9 +77,10 @@ function Header({ onSearch }: { onSearch: () => void }) {
           {links.map(([label, href]) => <Link key={label} href={href} onClick={closeMenu}>{label}</Link>)}
         </nav>
         <div className="header-actions">
-          <button className="icon-button search-launch" type="button" aria-label="Aller à la recherche" onClick={onSearch}><Search size={16} /></button>
-          <Link className="button button--on-dark login-button" href="/espace-client/connexion">Se connecter</Link>
-          <Link className="button button--primary header-cta" href="/demande/presentation-du-service">Exprimer un besoin</Link>
+          <button className="icon-button search-launch" type="button" aria-label={t("nav.search")} onClick={onSearch}><Search size={16} /></button>
+          <LanguageSelector compact />
+          <Link className="button button--on-dark login-button" href="/espace-client/connexion">{t("nav.login")}</Link>
+          <Link className="button button--primary header-cta" href="/demande/presentation-du-service">{t("nav.need")}</Link>
           <button className="icon-button menu-toggle" type="button" aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? <X size={19} /> : <Menu size={19} />}
           </button>
@@ -253,6 +257,7 @@ function OfferCards({ results }: { results: CatalogItem[] | null }) {
   );
 }
 export default function HomeExperience() {
+  const { t } = useI18n();
   const searchRef = useRef<HTMLInputElement>(null);
   const waysRef = useRef<HTMLElement>(null);
   const [offerResults, setOfferResults] = useState<CatalogItem[] | null>(null);
@@ -288,11 +293,11 @@ export default function HomeExperience() {
         <section className="hero" id="accueil" aria-labelledby="hero-title">
           <div className="container hero-inner">
             <div className="hero-copy">
-              <h1 id="hero-title">Le marché numérique africain, ouvert sur le monde.</h1>
-              <p>Entreprises, institutions et fournisseurs de solutions technologiques se retrouvent sur une seule plateforme : découvrir, comparer, demander un devis, contractualiser.</p>
+              <h1 id="hero-title">{t("hero.title")}</h1>
+              <p>{t("hero.description")}</p>
               <div className="hero-actions">
-                <Link className="button button--primary" href="/demande/presentation-du-service"><FileText size={15} /> Exprimer un besoin</Link>
-                <Link className="button button--on-dark" href="/marketplace"><Search size={15} /> Explorer la marketplace</Link>
+                <Link className="button button--primary" href="/demande/presentation-du-service"><FileText size={15} /> {t("hero.need")}</Link>
+                <Link className="button button--on-dark" href="/marketplace"><Search size={15} /> {t("hero.marketplace")}</Link>
               </div>
             </div>
             <div className="hero-map">
@@ -312,7 +317,7 @@ export default function HomeExperience() {
         <section ref={waysRef} className="section three-ways" aria-labelledby="ways-title">
           <div className="container">
             <div className="section-heading">
-              <div><h2 id="ways-title">Une plateforme, trois manières de l’utiliser</h2><p>Que vous achetiez, vendiez ou cherchiez des partenaires, le parcours est pensé pour vous.</p></div>
+              <div><h2 id="ways-title">{t("ways.title")}</h2><p>{t("ways.subtitle")}</p></div>
             </div>
             <div className="ways-grid">
               <article className="way-card">
@@ -321,9 +326,9 @@ export default function HomeExperience() {
                 </div>
                 <div className="way-body">
                   <span className="way-kicker">Découvrir</span>
-                  <h3>Je cherche une solution</h3>
-                  <p>Parcourez le catalogue, comparez les offres et demandez un devis ou une démonstration en quelques clics.</p>
-                  <Link className="text-link" href="/marketplace">Explorer le catalogue <ArrowRight size={13} /></Link>
+                  <h3>{t("ways.search.title")}</h3>
+                  <p>{t("ways.search.description")}</p>
+                  <Link className="text-link" href="/marketplace">{t("ways.search.link")} <ArrowRight size={13} /></Link>
                 </div>
               </article>
               <article className="way-card">
@@ -332,9 +337,9 @@ export default function HomeExperience() {
                 </div>
                 <div className="way-body">
                   <span className="way-kicker">Décrire</span>
-                  <h3>J’ai un besoin à présenter</h3>
-                  <p>Décrivez votre projet en quelques lignes. Les fournisseurs qualifiés vous répondent avec des devis comparables.</p>
-                  <Link className="text-link" href="/demande/presentation-du-service">Exprimer mon besoin <ArrowRight size={13} /></Link>
+                  <h3>{t("ways.need.title")}</h3>
+                  <p>{t("ways.need.description")}</p>
+                  <Link className="text-link" href="/demande/presentation-du-service">{t("ways.need.link")} <ArrowRight size={13} /></Link>
                 </div>
               </article>
               <article className="way-card">
@@ -343,9 +348,9 @@ export default function HomeExperience() {
                 </div>
                 <div className="way-body">
                   <span className="way-kicker">Contribuer</span>
-                  <h3>Je propose mes solutions</h3>
-                  <p>Créez la vitrine de votre entreprise, publiez vos offres et recevez des demandes qualifiées.</p>
-                  <Link className="text-link" href="/espace-fournisseur/inscription-professionnelle">Devenir fournisseur <ArrowRight size={13} /></Link>
+                  <h3>{t("ways.offer.title")}</h3>
+                  <p>{t("ways.offer.description")}</p>
+                  <Link className="text-link" href="/espace-fournisseur/inscription-professionnelle">{t("ways.offer.link")} <ArrowRight size={13} /></Link>
                 </div>
               </article>
             </div>
@@ -355,8 +360,8 @@ export default function HomeExperience() {
         <section className="section section--gray" id="domaines" aria-labelledby="domains-title">
           <div className="container">
             <div className="section-heading">
-              <div><h2 id="domains-title">Parcourir par domaine</h2><p>Neuf domaines alignés sur l’architecture du groupe.</p></div>
-              <Link className="text-link" href="/marketplace">Voir tout le catalogue <ArrowRight size={13} /></Link>
+              <div><h2 id="domains-title">{t("home.domains.title")}</h2><p>{t("home.domains.subtitle")}</p></div>
+              <Link className="text-link" href="/marketplace">{t("home.domains.all")} <ArrowRight size={13} /></Link>
             </div>
             <div className="domain-grid">
               {domains.map(({ name, count, description, icon: Icon, style }) => (
@@ -373,7 +378,7 @@ export default function HomeExperience() {
         <section className="section" id="fonctionnement" aria-labelledby="workflow-title">
           <div className="container workflow-layout">
             <div>
-              <div className="section-heading"><div><h2 id="workflow-title">De l’expression du besoin au contrat, sans quitter la plateforme</h2></div></div>
+              <div className="section-heading"><div><h2 id="workflow-title">{t("home.workflow.title")}</h2></div></div>
               <ol className="steps">
                 {steps.map((step, index) => <li className="step" key={step.title}><span className="step-number">{index + 1}</span><div><h3>{step.title}</h3><p>{step.body}</p></div></li>)}
               </ol>
@@ -396,8 +401,8 @@ export default function HomeExperience() {
         <section className="section section--gray" id="offres" aria-labelledby="offers-title">
           <div className="container">
             <div className="section-heading">
-              <div><h2 id="offers-title">Solutions à la une</h2><p>Une sélection d’offres de fournisseurs vérifiés.</p></div>
-              <Link className="text-link" href="/marketplace">Voir toute la marketplace <ArrowRight size={13} /></Link>
+              <div><h2 id="offers-title">{t("home.offers.title")}</h2><p>{t("home.offers.subtitle")}</p></div>
+              <Link className="text-link" href="/marketplace">{t("home.offers.all")} <ArrowRight size={13} /></Link>
             </div>
             <OfferCards results={offerResults} />
           </div>
@@ -405,8 +410,8 @@ export default function HomeExperience() {
         <section className="section" id="opportunites" aria-labelledby="opportunities-title">
           <div className="container">
             <div className="section-heading">
-              <div><h2 id="opportunities-title">Opportunités à saisir</h2><p>Appels d’offres, appels à projets et programmes startups, mis à jour chaque semaine.</p></div>
-              <Link className="text-link" href="/opportunites">Toutes les opportunités <ArrowRight size={13} /></Link>
+              <div><h2 id="opportunities-title">{t("home.opportunities.title")}</h2><p>{t("home.opportunities.subtitle")}</p></div>
+              <Link className="text-link" href="/opportunites">{t("home.opportunities.all")} <ArrowRight size={13} /></Link>
             </div>
             <div className="opportunities-layout">
               <div className="opportunity-list">
@@ -420,8 +425,8 @@ export default function HomeExperience() {
               </div>
               <aside className="supplier-cta" id="fournisseurs">
                 <span className="supplier-icon"><Store size={18} /></span>
-                <div><h3>Vous êtes fournisseur ?</h3><p>Publiez vos offres, répondez aux appels d’offres et trouvez des partenaires dans toute l’Afrique.</p></div>
-                <Link className="button button--primary" href="/espace-fournisseur/inscription-professionnelle">Créer ma vitrine</Link>
+                <div><h3>{t("home.supplier.title")}</h3><p>{t("home.supplier.description")}</p></div>
+                <Link className="button button--primary" href="/espace-fournisseur/inscription-professionnelle">{t("home.supplier.cta")}</Link>
               </aside>
             </div>
           </div>
@@ -431,12 +436,12 @@ export default function HomeExperience() {
           <div className="container ecosystem-layout">
             <div className="ecosystem-map-wrap"><MapArtwork variant="ecosystem" /></div>
             <div className="ecosystem-copy">
-              <h2 id="ecosystem-title">Un hub pour l’Afrique, des routes vers les autres continents</h2>
-              <p>TechnologyTrade Group relie les acteurs du numérique africain entre eux et avec leurs partenaires d’Europe, du Moyen-Orient, d’Asie et des Amériques.</p>
+              <h2 id="ecosystem-title">{t("home.ecosystem.title")}</h2>
+              <p>{t("home.ecosystem.description")}</p>
               <div className="eco-stat"><span>Fournisseurs vérifiés</span><strong>1 240</strong></div>
               <div className="eco-stat"><span>Pays représentés</span><strong>38</strong></div>
               <div className="eco-stat"><span>Demandes traitées</span><strong>9 600</strong></div>
-              <Link className="button button--dark" href="/ecosysteme"><Network size={14} /> Découvrir l’écosystème</Link>
+              <Link className="button button--dark" href="/ecosysteme"><Network size={14} /> {t("home.ecosystem.cta")}</Link>
             </div>
           </div>
         </section>
@@ -444,8 +449,8 @@ export default function HomeExperience() {
         <section className="section" id="actualites" aria-labelledby="news-title">
           <div className="container">
             <div className="section-heading">
-              <div><h2 id="news-title">Actualités et ressources</h2><p>Analyses de marché, études de cas et guides pratiques.</p></div>
-              <Link className="text-link" href="/ressources">Toutes les publications <ArrowRight size={13} /></Link>
+              <div><h2 id="news-title">{t("home.news.title")}</h2><p>{t("home.news.subtitle")}</p></div>
+              <Link className="text-link" href="/ressources">{t("home.news.all")} <ArrowRight size={13} /></Link>
             </div>
             <div className="news-grid">
               <article className="news-card">
@@ -472,10 +477,10 @@ export default function HomeExperience() {
 
         <section className="final-cta" id="contact" aria-labelledby="final-title">
           <div className="container final-cta-inner">
-            <div><h2 id="final-title">Prêt à présenter votre besoin ?</h2><p>Sept étapes, environ quinze minutes. Ce parcours de démonstration n’envoie ni ne sauvegarde vos données.</p></div>
+            <div><h2 id="final-title">{t("home.final.title")}</h2><p>{t("home.final.description")}</p></div>
             <div className="final-cta-actions">
               <Link className="button button--primary" href="/demande/presentation-du-service"><FileText size={14} /> Exprimer un besoin</Link>
-              <Link className="button button--on-dark" href="/contact"><MessageCircle size={14} /> Parler à un conseiller</Link>
+              <Link className="button button--on-dark" href="/contact"><MessageCircle size={14} /> {t("home.final.advisor")}</Link>
             </div>
           </div>
         </section>
@@ -485,7 +490,7 @@ export default function HomeExperience() {
         <div className="container footer-main">
           <div className="footer-brand">
             <Link className="brand" href="/#accueil" aria-label="TechnologyTrade Group — accueil"><Image src="/brand/Logo_horizontal_blanc.svg" alt="TechnologyTrade Group" width={1221} height={382} /></Link>
-            <p>Relier les technologies, faire avancer le commerce, bâtir l’avenir de l’Afrique.</p>
+            <p>{t("footer.tagline")}</p>
             <SocialLinks />
           </div>
           <div className="footer-col"><h3>Plateforme</h3><ul><li><Link href="/marketplace">Marketplace</Link></li><li><Link href="/demande/presentation-du-service">Exprimer un besoin</Link></li><li><Link href="/opportunites">Opportunités</Link></li><li><Link href="/fonctionnement-de-la-plateforme">Fonctionnement</Link></li><li><Link href="/tarifs">Tarifs</Link></li><li><Link href="/espace-client/connexion">Espace client</Link></li></ul></div>
@@ -494,8 +499,8 @@ export default function HomeExperience() {
           <div className="footer-col"><h3>Groupe</h3><ul><li><Link href="/presentation-du-groupe">À propos</Link></li><li><Link href="/vision-et-mission">Vision et mission</Link></li><li><Link href="/gouvernance-et-equipe">Gouvernance</Link></li><li><Link href="/carrieres">Carrières</Link></li><li><Link href="/contact">Contact</Link></li></ul></div>
         </div>
         <div className="container footer-bottom">
-          <span>© 2026 TechnologyTrade Group. Tous droits réservés.</span>
-          <div className="footer-legal"><Link href="/conditions-utilisation">Conditions d’utilisation</Link><Link href="/politique-de-confidentialite">Politique de confidentialité</Link><Link href="/mentions-legales">Mentions légales</Link><Link href="/politique-de-confidentialite#cookies">Cookies</Link></div>
+          <span>© 2026 TechnologyTrade Group. {t("footer.rights")}</span>
+          <div className="footer-legal"><Link href="/conditions-utilisation">{t("footer.terms")}</Link><Link href="/politique-de-confidentialite">{t("footer.privacy")}</Link><Link href="/mentions-legales">{t("footer.legal")}</Link><Link href="/politique-de-confidentialite#cookies">{t("footer.cookies")}</Link></div>
         </div>
       </footer>
     </>
