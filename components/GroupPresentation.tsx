@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -7,6 +9,7 @@ import {
 } from "lucide-react";
 import { SocialLinks } from "./SocialLinks";
 import { LanguageSelector } from "./LanguageSelector";
+import { useI18n } from "./I18nProvider";
 
 const domains: {
   brand: string;
@@ -97,14 +100,15 @@ function CityArtwork() {
 }
 
 function PageHeader() {
+  const { t } = useI18n();
   return (
     <header className="group-header">
       <div className="group-utility">
         <div className="group-container group-utility-inner">
           <span className="group-platform-label"><Globe2 size={12} aria-hidden="true" />Plateforme numérique Afrique et international</span>
           <div className="group-utility-actions">
-            <Link href="/faq">Aide</Link>
-            <Link href="/espace-fournisseur/inscription-professionnelle">Devenir fournisseur</Link>
+            <Link href="/faq">{t("nav.help")}</Link>
+            <Link href="/espace-fournisseur/inscription-professionnelle">{t("nav.supplier")}</Link>
             <LanguageSelector compact />
             <span className="group-select-label" aria-disabled="true">EUR € <ChevronDown size={11} aria-hidden="true" /></span>
           </div>
@@ -116,16 +120,16 @@ function PageHeader() {
             <Image src="/brand/Logo_horizontal_couleur.svg" alt="TechnologyTrade Group" width={1221} height={382} priority />
           </Link>
           <nav className="group-nav" aria-label="Navigation principale">
-            <Link href="/marketplace">Marketplace <ChevronDown size={11} aria-hidden="true" /></Link>
-            <Link href="/opportunites">Opportunités</Link>
-            <Link href="/ecosysteme">Écosystème</Link>
-            <Link href="/ressources">Ressources <ChevronDown size={11} aria-hidden="true" /></Link>
-            <Link className="group-nav-active" href="/presentation-du-groupe" aria-current="page">À propos <ChevronDown size={11} aria-hidden="true" /></Link>
+            <Link href="/marketplace">{t("nav.marketplace")} <ChevronDown size={11} aria-hidden="true" /></Link>
+            <Link href="/opportunites">{t("nav.opportunities")}</Link>
+            <Link href="/ecosysteme">{t("nav.ecosystem")}</Link>
+            <Link href="/ressources">{t("nav.resources")} <ChevronDown size={11} aria-hidden="true" /></Link>
+            <Link className="group-nav-active" href="/presentation-du-groupe" aria-current="page">{t("nav.about")} <ChevronDown size={11} aria-hidden="true" /></Link>
           </nav>
           <div className="group-header-actions">
-            <Link className="group-search-link" href="/marketplace/recherche" aria-label="Rechercher"><Search size={16} /></Link>
-            <Link className="button button--outline" href="/espace-client/connexion">Se connecter</Link>
-            <Link className="button button--primary" href="/demande/presentation-du-service">Exprimer un besoin</Link>
+            <Link className="group-search-link" href="/marketplace/recherche" aria-label={t("nav.search")}><Search size={16} /></Link>
+            <Link className="button button--outline" href="/espace-client/connexion">{t("nav.login")}</Link>
+            <Link className="button button--primary" href="/demande/presentation-du-service">{t("nav.need")}</Link>
           </div>
         </div>
       </div>
@@ -146,6 +150,7 @@ function Breadcrumbs() {
 }
 
 function GroupFooter() {
+  const { t } = useI18n();
   return (
     <>
       <section className="group-join" aria-labelledby="group-join-title">
@@ -166,17 +171,17 @@ function GroupFooter() {
             <Link className="brand" href="/#accueil" aria-label="TechnologyTrade Group — accueil">
               <Image src="/brand/Logo_horizontal_blanc.svg" alt="TechnologyTrade Group" width={1221} height={382} />
             </Link>
-            <p>Relier les technologies, faire avancer le commerce, bâtir l’avenir de l’Afrique.</p>
+            <p>{t("footer.tagline")}</p>
             <SocialLinks />
           </div>
-          <div className="footer-col"><h3>Plateforme</h3><ul><li><Link href="/marketplace">Marketplace</Link></li><li><Link href="/demande/presentation-du-service">Exprimer un besoin</Link></li><li><Link href="/opportunites">Opportunités</Link></li><li><Link href="/fonctionnement-de-la-plateforme">Fonctionnement</Link></li><li><Link href="/tarifs">Tarifs</Link></li><li><Link href="/espace-client/connexion">Espace client</Link></li></ul></div>
-          <div className="footer-col"><h3>Écosystème</h3><ul><li><Link href="/marketplace">Fournisseurs</Link></li><li><Link href="/partenariats">Partenaires</Link></li><li><Link href="/opportunites">Startups</Link></li><li><Link href="/opportunites">Institutions</Link></li><li><Link href="/opportunites">ONG et programmes</Link></li><li><Link href="/espace-fournisseur/inscription-professionnelle">Devenir fournisseur</Link></li></ul></div>
-          <div className="footer-col"><h3>Ressources</h3><ul><li><Link href="/ressources">Actualités</Link></li><li><Link href="/ressources">Études et rapports</Link></li><li><Link href="/ressources">Études de cas</Link></li><li><Link href="/ressources">Guides pratiques</Link></li><li><Link href="/ressources">Événements</Link></li></ul></div>
-          <div className="footer-col"><h3>Groupe</h3><ul><li><Link href="/presentation-du-groupe">À propos</Link></li><li><Link href="/vision-et-mission">Vision et mission</Link></li><li><Link href="/gouvernance-et-equipe">Gouvernance</Link></li><li><Link href="/carrieres">Carrières</Link></li><li><Link href="/contact">Contact</Link></li></ul></div>
+          <div className="footer-col"><h3>{t("footer.platform")}</h3><ul><li><Link href="/marketplace">{t("footer.marketplace")}</Link></li><li><Link href="/demande/presentation-du-service">{t("footer.submit")}</Link></li><li><Link href="/opportunites">{t("nav.opportunities")}</Link></li><li><Link href="/fonctionnement-de-la-plateforme">{t("footer.functioning")}</Link></li><li><Link href="/tarifs">{t("footer.pricing")}</Link></li><li><Link href="/espace-client/connexion">{t("footer.client")}</Link></li></ul></div>
+          <div className="footer-col"><h3>{t("footer.ecosystem")}</h3><ul><li><Link href="/marketplace">{t("footer.suppliers")}</Link></li><li><Link href="/partenariats">{t("footer.partners")}</Link></li><li><Link href="/opportunites">{t("footer.startups")}</Link></li><li><Link href="/opportunites">{t("footer.institutions")}</Link></li><li><Link href="/opportunites">{t("footer.ngos")}</Link></li><li><Link href="/espace-fournisseur/inscription-professionnelle">{t("nav.supplier")}</Link></li></ul></div>
+          <div className="footer-col"><h3>{t("footer.resources")}</h3><ul><li><Link href="/ressources">{t("footer.news")}</Link></li><li><Link href="/ressources">{t("footer.reports")}</Link></li><li><Link href="/ressources">{t("footer.cases")}</Link></li><li><Link href="/ressources">{t("footer.guides")}</Link></li><li><Link href="/ressources">{t("footer.events")}</Link></li></ul></div>
+          <div className="footer-col"><h3>{t("footer.group")}</h3><ul><li><Link href="/presentation-du-groupe">{t("nav.about")}</Link></li><li><Link href="/vision-et-mission">{t("footer.vision")}</Link></li><li><Link href="/gouvernance-et-equipe">{t("footer.governance")}</Link></li><li><Link href="/carrieres">{t("footer.careers")}</Link></li><li><Link href="/contact">{t("footer.contact")}</Link></li></ul></div>
         </div>
         <div className="container footer-bottom">
-          <span>© 2026 TechnologyTrade Group. Tous droits réservés.</span>
-          <div className="footer-legal"><Link href="/conditions-utilisation">Conditions d’utilisation</Link><Link href="/politique-de-confidentialite">Politique de confidentialité</Link><Link href="/mentions-legales">Mentions légales</Link><Link href="/politique-de-confidentialite#cookies">Cookies</Link></div>
+          <span>© 2026 TechnologyTrade Group. {t("footer.rights")}</span>
+          <div className="footer-legal"><Link href="/conditions-utilisation">{t("footer.terms")}</Link><Link href="/politique-de-confidentialite">{t("footer.privacy")}</Link><Link href="/mentions-legales">{t("footer.legal")}</Link><Link href="/politique-de-confidentialite#cookies">{t("footer.cookies")}</Link></div>
         </div>
       </footer>
     </>

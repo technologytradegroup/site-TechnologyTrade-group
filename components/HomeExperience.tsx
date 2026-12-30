@@ -13,7 +13,7 @@ import { LanguageSelector } from "./LanguageSelector";
 import { useI18n } from "./I18nProvider";
 import { SocialLinks } from "./SocialLinks";
 import {
-  catalog, categories, countries, filterCatalog, filterOfferCards, searchTabs,
+  categories, countries, filterCatalog, filterOfferCards, localizedCatalog, searchTabs,
   type CatalogItem, type SearchTab,
 } from "../lib/catalog";
 
@@ -93,6 +93,8 @@ function Header({ onSearch }: { onSearch: () => void }) {
 export type SearchPanelHandle = { runQuery: (value: string) => void };
 
 const SearchPanel = forwardRef<SearchPanelHandle, { onSearchRef: RefObject<HTMLInputElement | null>; onResultsChange: (results: CatalogItem[] | null, tab: SearchTab) => void }>(function SearchPanel({ onSearchRef, onResultsChange }, ref) {
+  const { locale } = useI18n();
+  const localCatalog = localizedCatalog(locale);
   const [activeTab, setActiveTab] = useState<SearchTab>("Solutions");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("Toutes les catégories");
@@ -106,15 +108,15 @@ const SearchPanel = forwardRef<SearchPanelHandle, { onSearchRef: RefObject<HTMLI
       setQuery(value);
       setCategory("Toutes les catégories");
       setCountry("Tous les pays");
-      const nextResults = filterCatalog(catalog, { tab: "Solutions", query: value });
+      const nextResults = filterCatalog(localCatalog, { tab: "Solutions", query: value });
       setResults(nextResults);
       onResultsChange(nextResults, "Solutions");
     },
-  }), [onResultsChange]);
+  }), [onResultsChange, localCatalog]);
 
   function submit(event?: FormEvent<HTMLFormElement>, search = query) {
     event?.preventDefault();
-    const nextResults = filterCatalog(catalog, { tab: activeTab, query: search, category, country });
+    const nextResults = filterCatalog(localCatalog, { tab: activeTab, query: search, category, country });
     setResults(nextResults);
     onResultsChange(nextResults, activeTab);
   }
@@ -141,7 +143,7 @@ const SearchPanel = forwardRef<SearchPanelHandle, { onSearchRef: RefObject<HTMLI
     setQuery(value);
     setCategory("Toutes les catégories");
     setCountry("Tous les pays");
-    const nextResults = filterCatalog(catalog, { tab: activeTab, query: value });
+    const nextResults = filterCatalog(localCatalog, { tab: activeTab, query: value });
     setResults(nextResults);
     onResultsChange(nextResults, activeTab);
   }

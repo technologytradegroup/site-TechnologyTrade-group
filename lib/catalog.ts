@@ -1,3 +1,5 @@
+import type { Locale } from "./i18n";
+
 export const searchTabs = ["Solutions", "Fournisseurs", "Opportunités"] as const;
 
 export type SearchTab = (typeof searchTabs)[number];
@@ -136,6 +138,34 @@ export const catalog: CatalogItem[] = [
     href: "#opportunites",
   },
 ];
+
+const catalogTitleTranslations: Record<string, { en: string; zh: string }> = {
+  "Plateforme de gestion portuaire et des escales": { en: "Port management and berthing platform", zh: "港口管理和靠泊平台" },
+  "Cloud souverain en Afrique centrale": { en: "Sovereign cloud in Central Africa", zh: "中非主权云" },
+  "Audit de cybersécurité et tests d’intrusion": { en: "Cybersecurity audit and penetration tests", zh: "网络安全审计和渗透测试" },
+  "Assistant documentaire multilingue": { en: "Multilingual document assistant", zh: "多语言文档助手" },
+  "Atlas Software Studio": { en: "Atlas Software Studio", zh: "Atlas Software Studio" },
+  "Kivu Cloud Systems": { en: "Kivu Cloud Systems", zh: "Kivu Cloud Systems" },
+  "Sahel Cyber Défense": { en: "Sahel Cyber Defense", zh: "萨赫勒网络防御" },
+  "Nexora Labs": { en: "Nexora Labs", zh: "Nexora Labs" },
+  "Plateforme de paiement électronique des redevances portuaires": { en: "Electronic payment platform for port fees", zh: "港口费用电子支付平台" },
+  "Programme d’inclusion numérique des PME rurales": { en: "Digital inclusion programme for rural SMEs", zh: "农村中小企业数字包容计划" },
+  "Accélérateur Fintech Afrique de l’Ouest, cohorte 4": { en: "West Africa Fintech Accelerator, cohort 4", zh: "西非金融科技加速器第四期" },
+  "Consortium de recherche en IA pour l’agriculture": { en: "AI research consortium for agriculture", zh: "农业人工智能研究联盟" },
+};
+
+export function localizedCatalogItem(item: CatalogItem, locale: Locale): CatalogItem {
+  if (locale === "fr") return item;
+  const translation = catalogTitleTranslations[item.title];
+  return {
+    ...item,
+    title: locale === "zh-CN" ? translation?.zh ?? item.title : translation?.en ?? item.title,
+  };
+}
+
+export function localizedCatalog(locale: Locale): CatalogItem[] {
+  return catalog.map((item) => localizedCatalogItem(item, locale));
+}
 
 function normalize(value: string): string {
   return value

@@ -7,6 +7,8 @@ import {
   isSupabaseConfigured,
   SupabaseConfigurationError,
 } from "../../lib/supabase/config";
+import { isLocale } from "../../lib/i18n";
+import { translate } from "../../lib/translations";
 
 export type AuthActionState = {
   error?: string;
@@ -49,6 +51,12 @@ function readEmail(formData: FormData): string | null {
     : null;
 }
 
+function readLocale(formData: FormData) {
+  const value = formData.get("locale");
+  const candidate = typeof value === "string" ? value : undefined;
+  return isLocale(candidate) ? candidate : "fr";
+}
+
 function readSiteUrl(): string | null {
   try {
     return getSupabasePublicConfig().siteUrl?.replace(/\/$/, "") ?? null;
@@ -58,10 +66,9 @@ function readSiteUrl(): string | null {
   }
 }
 
-function missingConfiguration(): AuthActionState {
+function missingConfiguration(locale: "fr" | "en" | "zh-CN"): AuthActionState {
   return {
-    error:
-      "Le backend n’est pas encore configuré. Renseignez les variables Supabase dans .env.local après avoir créé votre projet.",
+    error: translate(locale, "auth.server.backend"),
   };
 }
 
@@ -69,7 +76,9 @@ export async function signInAction(
   _previousState: AuthActionState,
   formData: FormData,
 ): Promise<AuthActionState> {
-  if (!isSupabaseConfigured()) return missingConfiguration();
+  const locale = readLocale(formData);
+  const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
+  if (!isSupabaseConfigured()) return missingConfiguration(locale);
 
   const email = readEmail(formData);
   const password = formData.get("password");
@@ -79,7 +88,7 @@ export async function signInAction(
     password.length === 0 ||
     password.length > 128
   ) {
-    return { error: "Saisissez une adresse e-mail et un mot de passe valides." };
+    return { error: t("auth.server.credentials") };
   }
 
   const supabase = await createServerSupabaseClient();
@@ -87,7 +96,7 @@ export async function signInAction(
 
   if (error) {
     return {
-      error: "Connexion impossible. Vérifiez votre adresse e-mail et votre mot de passe.",
+      error: t("auth.server.signin"),
     };
   }
 
@@ -98,7 +107,9 @@ export async function signUpAction(
   _previousState: AuthActionState,
   formData: FormData,
 ): Promise<AuthActionState> {
-  if (!isSupabaseConfigured()) return missingConfiguration();
+  const locale = readLocale(formData);
+  const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
+  if (!isSupabaseConfigured()) return missingConfiguration(locale);
 
   const email = readEmail(formData);
   const password = formData.get("password");
@@ -130,16 +141,14 @@ export async function signUpAction(
     formData.get("terms") !== "on"
   ) {
     return {
-      error:
-        "Complétez les champs obligatoires, acceptez les conditions et choisissez un mot de passe d’au moins 12 caractères.",
+      error: t("auth.server.signup.fields"),
     };
   }
 
   const siteUrl = readSiteUrl();
   if (!siteUrl) {
     return {
-      error:
-        "Définissez NEXT_PUBLIC_SITE_URL dans .env.local pour activer la confirmation du compte.",
+      error: t("auth.server.siteurl"),
     };
   }
 
@@ -161,16 +170,14 @@ export async function signUpAction(
 
   if (error) {
     return {
-      error:
-        "La création du compte a échoué. Vérifiez les informations, puis réessayez ou contactez l’assistance.",
+      error: t("auth.server.signup.error"),
     };
   }
 
   if (data.session) redirect("/auth/connected");
 
   return {
-    notice:
-      "Votre demande de création de compte est enregistrée. Consultez votre boîte e-mail pour confirmer l’adresse avant de vous connecter.",
+    notice: t("auth.server.signup.notice"),
   };
 }
 
@@ -178,16 +185,17 @@ export async function requestPasswordResetAction(
   _previousState: AuthActionState,
   formData: FormData,
 ): Promise<AuthActionState> {
-  if (!isSupabaseConfigured()) return missingConfiguration();
+  const locale = readLocale(formData);
+  const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
+  if (!isSupabaseConfigured()) return missingConfiguration(locale);
 
   const email = readEmail(formData);
-  if (!email) return { error: "Saisissez une adresse e-mail valide." };
+  if (!email) return { error: t("auth.server.reset.email") };
 
   const siteUrl = readSiteUrl();
   if (!siteUrl) {
     return {
-      error:
-        "Définissez NEXT_PUBLIC_SITE_URL dans .env.local pour activer la réinitialisation.",
+      error: t("auth.server.reset.site"),
     };
   }
 
@@ -198,14 +206,12 @@ export async function requestPasswordResetAction(
 
   if (error) {
     return {
-      error:
-        "Le lien ne peut pas être envoyé pour le moment. Réessayez ultérieurement.",
+      error: t("auth.server.reset.error"),
     };
   }
 
   return {
-    notice:
-      "Si un compte correspond à cette adresse, un lien de réinitialisation vient d’être envoyé.",
+    notice: t("auth.server.reset.notice"),
   };
 }
 
@@ -213,7 +219,9 @@ export async function updatePasswordAction(
   _previousState: AuthActionState,
   formData: FormData,
 ): Promise<AuthActionState> {
-  if (!isSupabaseConfigured()) return missingConfiguration();
+  const locale = readLocale(formData);
+  const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
+  if (!isSupabaseConfigured()) return missingConfiguration(locale);
 
   const password = formData.get("password");
   const confirmation = formData.get("password_confirmation");
@@ -223,27 +231,25 @@ export async function updatePasswordAction(
     password.length > 128
   ) {
     return {
-      error: "Choisissez un mot de passe de 12 à 128 caractères.",
+      error: t("auth.server.password.length"),
     };
   }
   if (password !== confirmation) {
-    return { error: "Les deux mots de passe ne correspondent pas." };
+    return { error: t("auth.server.password.match") };
   }
 
   const supabase = await createServerSupabaseClient();
   const { data, error: userError } = await supabase.auth.getUser();
   if (userError || !data.user) {
     return {
-      error:
-        "Votre lien n’est plus valide. Demandez un nouveau lien de réinitialisation.",
+      error: t("auth.server.password.invalid"),
     };
   }
 
   const { error } = await supabase.auth.updateUser({ password });
   if (error) {
     return {
-      error:
-        "Le mot de passe n’a pas pu être modifié. Demandez un nouveau lien puis réessayez.",
+      error: t("auth.server.password.update"),
     };
   }
 

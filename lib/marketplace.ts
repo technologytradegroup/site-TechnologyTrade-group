@@ -1,4 +1,6 @@
-﻿export type Offer = {
+﻿import type { Locale } from "./i18n";
+
+export type Offer = {
   id: string;
   title: string;
   provider: string;
@@ -36,6 +38,40 @@ export const offers: Offer[] = [
   { id: "onduleurs", title: "Onduleurs et alimentation solaire pour salles serveurs", provider: "Kivu Cloud Systems", monogram: "KC", category: "Cloud", type: "Produit", price: "5 600 €", unit: "par unité", rating: "4.7", reviews: "84", city: "Kigali", country: "Rwanda", art: "training", href: "/marketplace/offres/onduleurs", summary: "Continuité de service avec batteries lithium et suivi à distance." },
   { id: "postes-durcis", title: "Postes de travail durcis pour environnements chauds", provider: "Mara ERP Solutions", monogram: "ME", category: "Logiciels", type: "Produit", price: "890 €", unit: "par poste", rating: "4.6", reviews: "174", city: "Nairobi", country: "Kenya", art: "assistant", href: "/marketplace/offres/postes-durcis", summary: "Ordinateurs robustes, chiffrés et gérés à distance." },
 ];
+
+const offerTitleTranslations: Record<string, { en: string; zh: string }> = {
+  "gestion-portuaire": { en: "Port management and berthing platform", zh: "港口管理和靠泊平台" },
+  "cloud-souverain": { en: "Sovereign cloud in Central Africa", zh: "中非主权云" },
+  "audit-cybersecurite": { en: "Cybersecurity audit and penetration tests", zh: "网络安全审计和渗透测试" },
+  "assistant-documentaire": { en: "Multilingual document assistant", zh: "多语言文档助手" },
+  "erp-pme": { en: "Modular SME ERP: accounting, inventory and payroll", zh: "中小企业模块化ERP：会计、库存和薪资" },
+  "portail-eservices": { en: "E-services portal for public administrations", zh: "公共行政电子服务门户" },
+  "paiement-mobile": { en: "Merchant mobile payment application", zh: "商户移动支付应用" },
+  "sig-collectivites": { en: "Geographic information system for local authorities", zh: "地方当局地理信息系统" },
+  "programme-data": { en: "Data analytics programme for executives", zh: "管理人员数据分析计划" },
+  "soc": { en: "Managed security operations centre (SOC)", zh: "托管安全运营中心（SOC）" },
+  "developpement-mobile": { en: "Custom mobile application development", zh: "定制移动应用开发" },
+  "systeme-portuaire": { en: "Geographic information system for local authorities", zh: "地方当局地理信息系统" },
+  "reseau-wifi": { en: "Wi-Fi and VSAT link for remote sites", zh: "偏远站点Wi-Fi和VSAT连接" },
+  "pare-feu": { en: "Next-generation firewall for enterprise networks", zh: "企业网络下一代防火墙" },
+  "serveurs-rack": { en: "Rack servers and storage for server rooms", zh: "机房机架服务器和存储" },
+  "routeurs-wifi": { en: "Wi-Fi 6 routers and access points for campuses", zh: "园区Wi-Fi 6路由器和接入点" },
+  "onduleurs": { en: "UPS and solar power for server rooms", zh: "机房UPS和太阳能供电" },
+  "postes-durcis": { en: "Rugged workstations for hot environments", zh: "高温环境加固工作站" },
+};
+
+export function localizedOffer(offer: Offer, locale: Locale): Offer {
+  if (locale === "fr") return offer;
+  const translation = offerTitleTranslations[offer.id];
+  return {
+    ...offer,
+    title: locale === "zh-CN" ? translation?.zh ?? offer.title : translation?.en ?? offer.title,
+  };
+}
+
+export function localizedOffers(locale: Locale): Offer[] {
+  return offers.map((offer) => localizedOffer(offer, locale));
+}
 
 export const suppliers = [
   { name: "Atlas Software Studio", monogram: "AS", city: "Casablanca, Maroc", expertise: "Éditeur de logiciels", rating: "4.8", reviews: "126" },

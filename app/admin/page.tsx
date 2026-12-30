@@ -1,6 +1,9 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getAdminAccess } from "../../lib/supabase/administration";
 import type { Database } from "../../lib/supabase/database.types";
+import { cookies } from "next/headers";
+import { isLocale } from "../../lib/i18n";
+import { translate } from "../../lib/translations";
 
 export const dynamic = "force-dynamic";
 
@@ -33,6 +36,9 @@ async function loadCount(
 }
 
 export default async function AdministrationDashboardPage() {
+  const localeCookie = (await cookies()).get("ttg-locale")?.value;
+  const locale = isLocale(localeCookie) ? localeCookie : "fr";
+  const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
   const access = await getAdminAccess();
   if (access.status !== "authorized") return null;
 
@@ -64,34 +70,31 @@ export default async function AdministrationDashboardPage() {
   ]);
 
   const cards = [
-    { title: "Piliers", description: "Contenus de TechnologyTrade Group", metric: metrics[0] },
-    { title: "Partenaires", description: "Fiches accessibles à votre rôle", metric: metrics[1] },
-    { title: "Services TTG", description: "Catalogue commercial propre", metric: metrics[2] },
-    { title: "Demandes de devis", description: "Demandes commerciales visibles", metric: metrics[3] },
+    { title: t("admin.dashboard.pillars"), description: t("admin.dashboard.pillars.desc"), metric: metrics[0] },
+    { title: t("admin.dashboard.partners"), description: t("admin.dashboard.partners.desc"), metric: metrics[1] },
+    { title: t("admin.dashboard.services"), description: t("admin.dashboard.services.desc"), metric: metrics[2] },
+    { title: t("admin.dashboard.quotes"), description: t("admin.dashboard.quotes.desc"), metric: metrics[3] },
   ];
 
   return (
     <>
-      <p className="ttg-admin-kicker">Tableau de bord</p>
-      <h1>Vue d’ensemble</h1>
+      <p className="ttg-admin-kicker">{t("admin.dashboard.kicker")}</p>
+      <h1>{t("admin.dashboard.title")}</h1>
       <p className="ttg-admin-intro">
-        Les nombres affichés sont lus depuis Supabase et limités aux données
-        accessibles à votre rôle. Un tiret signifie que cette permission ne vous
-        est pas attribuée; aucune statistique de démonstration n’est affichée.
+        {t("admin.dashboard.intro")}
       </p>
       <section className="ttg-admin-metrics" aria-label="Indicateurs issus de la base">
         {cards.map(({ title, description, metric }) => (
           <article className="ttg-admin-metric" key={title}>
             <h2>{title}</h2>
             <strong>{metric.error ? "!" : metric.value ?? "—"}</strong>
-            <p>{metric.error ? "Données indisponibles" : description}</p>
+            <p>{metric.error ? t("admin.dashboard.unavailable") : description}</p>
           </article>
         ))}
       </section>
       {metrics.some((metric) => metric.error) && (
         <p className="ttg-admin-error" role="alert">
-          Certaines données n’ont pas pu être chargées. Vérifiez les migrations et
-          les droits RLS avant d’utiliser ces indicateurs.
+          {t("admin.dashboard.error")}
         </p>
       )}
     </>

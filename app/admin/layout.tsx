@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
 import { signOutAction } from "../actions/auth";
 import { getAdminAccess } from "../../lib/supabase/administration";
+import { isLocale } from "../../lib/i18n";
+import { translate } from "../../lib/translations";
 import "./admin.css";
 
 export const dynamic = "force-dynamic";
@@ -9,9 +12,11 @@ export const dynamic = "force-dynamic";
 function AccessMessage({
   title,
   children,
+  backLabel,
 }: {
   title: string;
   children: React.ReactNode;
+  backLabel: string;
 }) {
   return (
     <main className="ttg-admin-message">
@@ -20,7 +25,7 @@ function AccessMessage({
         <h1>{title}</h1>
         {children}
         <Link href="/" className="ttg-admin-link">
-          Retour au site public
+          {backLabel}
         </Link>
       </section>
     </main>
@@ -30,15 +35,16 @@ function AccessMessage({
 export default async function AdministrationLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const localeCookie = (await cookies()).get("ttg-locale")?.value;
+  const locale = isLocale(localeCookie) ? localeCookie : "fr";
+  const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
   const access = await getAdminAccess();
 
   if (access.status === "unconfigured") {
     return (
-      <AccessMessage title="Backend à configurer">
+      <AccessMessage title={t("admin.layout.backend")} backLabel={t("admin.footer.return")}>
         <p>
-          L’espace privé reste fermé tant qu’un projet Supabase n’est pas relié.
-          Configurez les variables locales décrites dans <code>.env.example</code>,
-          puis appliquez les migrations dans l’ordre.
+          {t("admin.layout.backend.desc")}
         </p>
       </AccessMessage>
     );
@@ -46,10 +52,9 @@ export default async function AdministrationLayout({
 
   if (access.status === "configuration-error") {
     return (
-      <AccessMessage title="Configuration Supabase invalide">
+      <AccessMessage title={t("admin.layout.invalid")} backLabel={t("admin.footer.return")}>
         <p>
-          Les variables de connexion sont présentes mais ne permettent pas de
-          vérifier l’accès. Corrigez la configuration locale avant de réessayer.
+          {t("admin.layout.invalid.desc")}
         </p>
       </AccessMessage>
     );
@@ -61,10 +66,9 @@ export default async function AdministrationLayout({
 
   if (access.status === "forbidden") {
     return (
-      <AccessMessage title="Accès réservé">
+      <AccessMessage title={t("admin.layout.forbidden")} backLabel={t("admin.footer.return")}>
         <p role="alert">
-          Ce compte n’a pas reçu la permission d’accéder à l’administration.
-          Contactez un super-administrateur.
+          {t("admin.layout.forbidden.desc")}
         </p>
       </AccessMessage>
     );
@@ -72,7 +76,7 @@ export default async function AdministrationLayout({
 
   if (access.status === "verification-error") {
     return (
-      <AccessMessage title="Vérification indisponible">
+      <AccessMessage title="Vérification indisponible" backLabel={t("admin.footer.return")}>
         <p role="alert">
           La session ou les permissions n’ont pas pu être vérifiées. Aucun contenu
           privé n’a été affiché. Vérifiez la connexion et les migrations Supabase.
@@ -83,7 +87,7 @@ export default async function AdministrationLayout({
 
   if (access.status !== "authorized") {
     return (
-      <AccessMessage title="Accès indisponible">
+      <AccessMessage title="Accès indisponible" backLabel={t("admin.footer.return")}>
         <p role="alert">
           L’accès à l’administration n’a pas pu être établi. Aucun contenu privé
           n’a été affiché.
@@ -104,13 +108,13 @@ export default async function AdministrationLayout({
         <div className="ttg-admin-account">
           <span>{access.user.email}</span>
           <form action={signOutAction}>
-            <button type="submit">Se déconnecter</button>
+            <button type="submit">{t("admin.layout.signout")}</button>
           </form>
         </div>
       </header>
-      <nav className="ttg-admin-nav" aria-label="Navigation administration">
+      <nav className="ttg-admin-nav" aria-label={t("admin.layout.nav")}>
         <Link href="/admin" aria-current="page">
-          Vue d’ensemble
+          {t("admin.layout.overview")}
         </Link>
       </nav>
       <main className="ttg-admin-content">{children}</main>

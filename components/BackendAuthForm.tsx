@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { useI18n } from "./I18nProvider";
 import {
   requestPasswordResetAction,
   signInAction,
@@ -23,6 +24,7 @@ export function BackendAuthForm({
   accountType?: AccountType;
   nextPath?: string;
 }) {
+  const { t, locale } = useI18n();
   const action =
     mode === "sign-in"
       ? signInAction
@@ -35,6 +37,7 @@ export function BackendAuthForm({
 
   return (
     <form action={formAction} className="j-form">
+      <input type="hidden" name="locale" value={locale} />
       {mode === "sign-in" && nextPath === "/admin" && (
         <input type="hidden" name="next" value="/admin" />
       )}
@@ -42,26 +45,26 @@ export function BackendAuthForm({
         <>
           <div className="j-grid">
             <label className="j-field">
-              <span>Prénom *</span>
+              <span>{t("auth.first")} *</span>
               <input name="first_name" autoComplete="given-name" required maxLength={100} />
             </label>
             <label className="j-field">
-              <span>Nom *</span>
+              <span>{t("auth.last")} *</span>
               <input name="last_name" autoComplete="family-name" required maxLength={100} />
             </label>
           </div>
           <label className="j-field">
-            <span>Nom de l’organisation *</span>
+            <span>{t("auth.organization")} *</span>
             <input name="organization_name" autoComplete="organization" required minLength={2} maxLength={200} />
           </label>
           {accountType === "buyer" && (
             <label className="j-field">
-              <span>Type d’organisation *</span>
+              <span>{t("auth.organization.type")} *</span>
               <select name="organization_type" required defaultValue="company">
-                <option value="company">Entreprise</option>
-                <option value="public_institution">Institution</option>
-                <option value="nonprofit">ONG</option>
-                <option value="independent">Indépendant</option>
+                <option value="company">{t("auth.company")}</option>
+                <option value="public_institution">{t("auth.institution")}</option>
+                <option value="nonprofit">{t("auth.ngo")}</option>
+                <option value="independent">{t("auth.independent")}</option>
               </select>
             </label>
           )}
@@ -74,7 +77,7 @@ export function BackendAuthForm({
 
       {mode !== "reset-password" && (
         <label className="j-field">
-          <span>Adresse e-mail *</span>
+          <span>{t("auth.email")} *</span>
           <input
             name="email"
             type="email"
@@ -88,7 +91,7 @@ export function BackendAuthForm({
 
       {(mode === "sign-in" || mode === "sign-up") && (
         <label className="j-field">
-          <span>Mot de passe *</span>
+          <span>{t("auth.password")} *</span>
           <input
             name="password"
             type="password"
@@ -103,11 +106,11 @@ export function BackendAuthForm({
       {mode === "reset-password" && (
         <>
           <label className="j-field">
-            <span>Nouveau mot de passe *</span>
+            <span>{t("auth.new.password")} *</span>
             <input name="password" type="password" autoComplete="new-password" minLength={12} maxLength={128} required />
           </label>
           <label className="j-field">
-            <span>Confirmer le mot de passe *</span>
+            <span>{t("auth.confirm.password")} *</span>
             <input name="password_confirmation" type="password" autoComplete="new-password" minLength={12} maxLength={128} required />
           </label>
         </>
@@ -116,20 +119,20 @@ export function BackendAuthForm({
       {mode === "sign-up" && (
         <label className="j-check">
           <input name="terms" type="checkbox" required />
-          J’accepte les conditions d’utilisation et la politique de confidentialité.
+          {t("auth.terms")}
         </label>
       )}
 
       <button className="j-button primary" type="submit" disabled={pending}>
         {pending
-          ? "Veuillez patienter…"
+          ? t("auth.pending")
           : mode === "sign-in"
-            ? "Se connecter"
+            ? t("auth.signin")
             : mode === "sign-up"
-              ? "Créer mon compte"
+              ? t("auth.signup")
               : mode === "reset-request"
-                ? "Envoyer le lien de réinitialisation"
-                : "Modifier le mot de passe"}
+                ? t("auth.reset.request")
+                : t("auth.reset.password")}
       </button>
       {state.error && (
         <p className="j-feedback" role="alert">

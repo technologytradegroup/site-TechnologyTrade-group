@@ -3,19 +3,25 @@ import { redirect } from "next/navigation";
 import { signOutAction } from "../../actions/auth";
 import { createServerSupabaseClient } from "../../../lib/supabase/server";
 import { isSupabaseConfigured } from "../../../lib/supabase/config";
+import { cookies } from "next/headers";
+import { isLocale } from "../../../lib/i18n";
+import { translate } from "../../../lib/translations";
 
 export const dynamic = "force-dynamic";
 
 export default async function ConnectedAccountPage() {
+  const localeCookie = (await cookies()).get("ttg-locale")?.value;
+  const locale = isLocale(localeCookie) ? localeCookie : "fr";
+  const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
   if (!isSupabaseConfigured()) {
     return (
       <main className="j-auth">
         <section className="j-auth-area">
           <div>
-            <h1>Backend à configurer</h1>
-            <p>Créez un projet Supabase et renseignez ses variables d’environnement pour activer les comptes.</p>
+            <h1>{t("auth.backend.title")}</h1>
+            <p>{t("auth.backend.description")}</p>
             <Link className="j-button primary" href="/espace-client/connexion">
-              Retour à la connexion
+              {t("auth.back.login")}
             </Link>
           </div>
         </section>
@@ -38,10 +44,10 @@ export default async function ConnectedAccountPage() {
       <main className="j-auth">
         <section className="j-auth-area">
           <div>
-            <h1>Compte connecté, profil indisponible</h1>
-            <p role="alert">La session est valide, mais le profil n’a pas pu être chargé. Vérifiez la migration Supabase.</p>
+            <h1>{t("auth.profile.title")}</h1>
+            <p role="alert">{t("auth.profile.description")}</p>
             <form action={signOutAction}>
-              <button className="j-button primary">Se déconnecter</button>
+              <button className="j-button primary">{t("auth.signout")}</button>
             </form>
           </div>
         </section>
@@ -57,12 +63,12 @@ export default async function ConnectedAccountPage() {
     <main className="j-auth">
       <section className="j-auth-area">
         <div>
-          <h1>Compte connecté</h1>
+          <h1>{t("auth.connected.title")}</h1>
           <p>{displayName || data.user.email}</p>
-          <p>Type de compte : {profile?.account_type ?? "à vérifier"}</p>
-          <p>La session Supabase est active. Les espaces client et fournisseur restent en démonstration tant que leurs parcours ne sont pas reliés aux données.</p>
+          <p>{t("auth.account.type")} : {profile?.account_type ?? t("auth.to.verify")}</p>
+          <p>{t("auth.connected.description")}</p>
           <form action={signOutAction}>
-            <button className="j-button primary">Se déconnecter</button>
+            <button className="j-button primary">{t("auth.signout")}</button>
           </form>
         </div>
       </section>
