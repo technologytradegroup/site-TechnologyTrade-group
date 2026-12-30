@@ -45,7 +45,7 @@
 .institutional-footer-main{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:38px;padding-block:36px}
 .institutional-footer-brand>a{width:190px;display:block}.institutional-footer-brand img{width:100%;height:auto}
 .institutional-footer-brand p{max-width:300px;margin:15px 0;color:#aab8cd;font-size:12px;line-height:1.65}
-.institutional-social{display:flex;gap:9px}.institutional-social span{width:31px;height:31px;display:grid;place-items:center;border-radius:50%;color:#fff;background:#203654;font-weight:600}
+.institutional-social{display:flex;flex-wrap:wrap;gap:9px}.institutional-social .social-heading{flex-basis:100%;margin:0 0 3px;color:#dce3ef;font-size:11px}.institutional-social a{width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);border-radius:50%;color:#fff;background:#203654;text-decoration:none;transition:color .18s ease,border-color .18s ease,background .18s ease,transform .18s ease}.institutional-social a:hover{color:#7fe0bd;border-color:#7fe0bd;background:#294969;transform:translateY(-2px)}.institutional-social a:focus-visible{outline:3px solid rgba(0,166,118,.55);outline-offset:3px}.institutional-social svg{width:16px;height:16px;fill:currentColor}
 .institutional-footer-column{display:flex;flex-direction:column;gap:8px}
 .institutional-footer-column h2{margin:0 0 4px;font-size:13px;font-weight:600}
 .institutional-footer-column a{color:#aab8cd;font-size:11px;text-decoration:none}.institutional-footer-column a:hover,.institutional-legal a:hover{color:#fff}

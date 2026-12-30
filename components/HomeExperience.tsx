@@ -9,6 +9,7 @@ import {
   Menu, MessageCircle, Network, Search, ShieldCheck, Store, X, type LucideIcon,
 } from "lucide-react";
 import { MapArtwork } from "./MapArtwork";
+import { SocialLinks } from "./SocialLinks";
 import {
   catalog, categories, countries, filterCatalog, filterOfferCards, searchTabs,
   type CatalogItem, type SearchTab,
@@ -485,6 +486,7 @@ export default function HomeExperience() {
           <div className="footer-brand">
             <Link className="brand" href="/#accueil" aria-label="TechnologyTrade Group — accueil"><Image src="/brand/Logo_horizontal_blanc.svg" alt="TechnologyTrade Group" width={1221} height={382} /></Link>
             <p>Relier les technologies, faire avancer le commerce, bâtir l’avenir de l’Afrique.</p>
+            <SocialLinks />
           </div>
           <div className="footer-col"><h3>Plateforme</h3><ul><li><Link href="/marketplace">Marketplace</Link></li><li><Link href="/demande/presentation-du-service">Exprimer un besoin</Link></li><li><Link href="/opportunites">Opportunités</Link></li><li><Link href="/fonctionnement-de-la-plateforme">Fonctionnement</Link></li><li><Link href="/tarifs">Tarifs</Link></li><li><Link href="/espace-client/connexion">Espace client</Link></li></ul></div>
           <div className="footer-col"><h3>Écosystème</h3><ul><li><Link href="/marketplace/fournisseurs/atlas-software-studio">Fournisseurs</Link></li><li><Link href="/partenariats">Partenariats</Link></li><li><Link href="/opportunites">Startups</Link></li><li><Link href="/opportunites">Institutions</Link></li><li><Link href="/opportunites">ONG et programmes</Link></li><li><Link href="/espace-fournisseur/inscription-professionnelle">Devenir fournisseur</Link></li></ul></div>

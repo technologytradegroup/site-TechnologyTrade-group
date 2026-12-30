@@ -3,8 +3,9 @@ import Link from "next/link";
 import {
   ArrowRight, BrainCircuit, ChevronDown, Cloud, Code2, Flag, FlaskConical,
   Globe2, GraduationCap, HeartHandshake, Landmark, Network, Scale, Search,
-  Play, ShieldCheck, Store, type LucideIcon,
+  ShieldCheck, Store, type LucideIcon,
 } from "lucide-react";
+import { SocialLinks } from "./SocialLinks";
 
 const domains: {
   brand: string;
@@ -165,9 +166,7 @@ function GroupFooter() {
               <Image src="/brand/Logo_horizontal_blanc.svg" alt="TechnologyTrade Group" width={1221} height={382} />
             </Link>
             <p>Relier les technologies, faire avancer le commerce, bâtir l’avenir de l’Afrique.</p>
-            <div className="social-links" aria-label="Réseaux sociaux">
-              <span aria-label="LinkedIn">in</span><span aria-label="Twitter">t</span><span aria-label="YouTube"><Play size={14} /></span><span aria-label="Facebook"><a href="https://www.facebook.com/share/1bMrqSQ2tc/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">f</a></span>
-            </div>
+            <SocialLinks />
           </div>
           <div className="footer-col"><h3>Plateforme</h3><ul><li><Link href="/marketplace">Marketplace</Link></li><li><Link href="/demande/presentation-du-service">Exprimer un besoin</Link></li><li><Link href="/opportunites">Opportunités</Link></li><li><Link href="/fonctionnement-de-la-plateforme">Fonctionnement</Link></li><li><Link href="/tarifs">Tarifs</Link></li><li><Link href="/espace-client/connexion">Espace client</Link></li></ul></div>
           <div className="footer-col"><h3>Écosystème</h3><ul><li><Link href="/marketplace">Fournisseurs</Link></li><li><Link href="/partenariats">Partenaires</Link></li><li><Link href="/opportunites">Startups</Link></li><li><Link href="/opportunites">Institutions</Link></li><li><Link href="/opportunites">ONG et programmes</Link></li><li><Link href="/espace-fournisseur/inscription-professionnelle">Devenir fournisseur</Link></li></ul></div>

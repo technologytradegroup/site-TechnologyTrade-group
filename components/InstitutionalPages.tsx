@@ -5,13 +5,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState, type FormEvent } from "react";
 import { MapArtwork } from "./MapArtwork";
+import { SocialLinks } from "./SocialLinks";
 import { pages, type PageId } from "../lib/institutional-pages";
 import {
   ArrowRight, BadgeCheck, BriefcaseBusiness, Building2, CalendarDays, ChartNoAxesColumn,
   Check, ChevronDown, CircleCheck, Cloud, Code2, Eye, FileText, FlaskConical, Globe2, GraduationCap,
   Handshake, HeartHandshake, Info, Landmark, Leaf, LockKeyhole, Mail, MapPin, Menu,
   MessageCircle, Network, Phone, Rocket, Scale, Search, Send, ShieldCheck, Sparkles,
-  Play, Store, Wallet, X, type LucideIcon,
+  Store, Wallet, X, type LucideIcon,
 } from "lucide-react";
 
 type IconType = LucideIcon;
@@ -49,7 +50,7 @@ export function InstitutionalHeader({ current }: { current: PageId }) {
 export function InstitutionalFooter() {
   return <footer className="institutional-footer">
     <div className="institutional-container institutional-footer-main">
-      <div className="institutional-footer-brand"><Link href="/#accueil" aria-label="TechnologyTrade Group — accueil"><Image src="/brand/Logo_horizontal_blanc.svg" alt="TechnologyTrade Group" width={1221} height={382} /></Link><p>Relier les technologies, faire avancer le commerce, bâtir l’avenir de l’Afrique.</p><div className="institutional-social" aria-label="Réseaux sociaux non disponibles"><span>in</span><span>𝕏</span><span><Play size={14}/></span><span>f</span></div></div>
+      <div className="institutional-footer-brand"><Link href="/#accueil" aria-label="TechnologyTrade Group — accueil"><Image src="/brand/Logo_horizontal_blanc.svg" alt="TechnologyTrade Group" width={1221} height={382} /></Link><p>Relier les technologies, faire avancer le commerce, bâtir l’avenir de l’Afrique.</p><SocialLinks className="institutional-social" /></div>
       <FooterColumn title="Plateforme" links={[["Marketplace", "/marketplace"], ["Exprimer un besoin", "/demande/presentation-du-service"], ["Opportunités", "/opportunites"], ["Fonctionnement", "/fonctionnement-de-la-plateforme"], ["Tarifs", "/tarifs"]]} />
       <FooterColumn title="Écosystème" links={[["Fournisseurs", "/marketplace/fournisseurs/atlas-software-studio"], ["Partenaires", "/partenariats"], ["Startups", "/opportunites"], ["Institutions", "/opportunites"], ["ONG et programmes", "/opportunites"]]} />
       <FooterColumn title="Ressources" links={[["Actualités", "/ressources"], ["Études et rapports", "/ressources"], ["Études de cas", "/ressources"], ["Guides pratiques", "/ressources"], ["Événements", "/ressources"]]} />
